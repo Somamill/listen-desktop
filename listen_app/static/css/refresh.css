@@ -1,0 +1,169 @@
+/* Hallmark: editorial desktop application; fixed navigation and readable work surfaces. */
+/* Critique: the active route and search action remain clear at the minimum native width. */
+/* Independent listen. desktop palette, mapped to semantic interface roles. */
+:root {
+  --canvas: #f7f4fa;
+  --panel: #fffdfd;
+  --sidebar-panel: #eee8f6;
+  --text-strong: #2e223c;
+  --text-quiet: #635570;
+  --hairline: #dbd0e5;
+  --control-line: #8b789b;
+  --selection: #e4d7f2;
+  --accent-strong: #694689;
+  --action-text: #fff9ff;
+  --focus: #704e96;
+  --quiet-shadow: 0 6px 24px #3620430c;
+  --sidebar-width: 216px;
+  --title-face: Georgia, 'Times New Roman', serif;
+  --control-face: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --control-radius: 10px;
+  --panel-radius: 16px;
+}
+
+html[data-mode="dark"] {
+  --canvas: #201a28;
+  --panel: #2a2234;
+  --sidebar-panel: #271f31;
+  --text-strong: #f8eefb;
+  --text-quiet: #cbbdd7;
+  --hairline: #4c3e59;
+  --control-line: #9985ac;
+  --selection: #49365d;
+  --accent-strong: #dbc0f6;
+  --action-text: #241632;
+  --focus: #e5c8ff;
+  --quiet-shadow: 0 6px 22px #100b1733;
+}
+
+html,
+body { overflow-x: clip; }
+
+html[data-mode] body {
+  background: var(--canvas);
+  color: var(--text-strong);
+  font-family: var(--control-face);
+}
+
+html[data-mode] {
+  --ink: var(--text-strong);
+  --muted: var(--text-quiet);
+  --line: var(--hairline);
+  --listen-accent-listen: var(--accent-strong);
+}
+
+html[data-mode] .sidebar {
+  inset: 0 auto 0 0;
+  width: var(--sidebar-width);
+  background: var(--sidebar-panel);
+  border: 0;
+  border-inline-end: 1px solid var(--hairline);
+  padding: var(--space-6) var(--space-4) var(--space-4);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[dir="rtl"][data-mode] .sidebar { inset: 0 0 0 auto; }
+
+html[data-mode] main {
+  margin: 0;
+  margin-inline-start: var(--sidebar-width);
+  padding-inline: var(--space-12);
+  padding-block-end: var(--space-12);
+  max-width: 1512px;
+}
+
+.sidebar .brand { gap: 12px; margin-block-end: var(--space-8); }
+.sidebar .brand img { inline-size: 44px; block-size: 44px; border-radius: 12px; box-shadow: none; }
+.sidebar .wordmark { color: var(--text-strong); font: 600 31px/1.04 var(--title-face); }
+.sidebar nav { display: grid; gap: 4px; }
+html[data-mode] .sidebar nav a {
+  min-block-size: 42px;
+  border-radius: var(--control-radius);
+  color: var(--text-quiet);
+}
+html[data-mode] .sidebar nav a:hover,
+html[data-mode] .sidebar nav a[aria-current="page"] {
+  background: var(--selection);
+  color: var(--text-strong);
+}
+.sidebar nav a[aria-current="page"] { font-weight: 650; }
+
+html[data-mode] .topbar { height: 64px; }
+.hero, .discovery-hero, .downloads-header { padding-block-start: var(--space-8); }
+.hero h1, .discovery-hero h1, .downloads-header h1 {
+  margin-block: 0 12px;
+  color: var(--text-strong);
+  font: 600 clamp(36px, 5vw, 64px)/1.08 var(--title-face);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.hero + .results { margin-block-start: var(--space-8); }
+.discovery-hero { grid-template-columns: minmax(0, 1fr) minmax(216px, .68fr); gap: var(--space-8); }
+
+html[data-mode] .glass,
+html[data-mode] dialog {
+  background: var(--panel);
+  border: 1px solid var(--hairline);
+  border-radius: var(--panel-radius);
+  box-shadow: var(--quiet-shadow);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-mode] .search-form { margin-block-start: var(--space-6); border-color: var(--control-line); }
+html[data-mode] .settings-card { margin-block-end: var(--space-4); }
+html[data-mode] .settings-card-heading,
+html[data-mode] .settings-row,
+html[data-mode] .download-item { border-color: var(--hairline); }
+
+html[data-mode] .primary {
+  border-radius: var(--control-radius);
+  background: var(--accent-strong);
+  color: var(--action-text);
+  box-shadow: none;
+  font-size: 13px;
+  transition: filter 120ms ease-out;
+}
+html[data-mode] .primary:not(:disabled):hover { filter: brightness(.91); }
+html[data-mode] .primary:not(:disabled):active { filter: brightness(.84); }
+html[data-mode] .secondary,
+html[data-mode] .settings-input { border-color: var(--control-line); }
+
+html[data-mode] :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+html[data-mode] .search-form:focus-within { outline: 2px solid var(--focus); outline-offset: 3px; }
+.search-form :focus-visible { outline-offset: 0; }
+
+@media (max-width: 960px) {
+  :root { --sidebar-width: 176px; }
+  html[data-mode] main { padding-inline: var(--space-6); }
+  .discovery-hero { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+}
+
+@media (max-width: 710px) {
+  html[data-mode] .sidebar { position: static; width: auto; border-inline-end: 0; border-block-end: 1px solid var(--hairline); }
+  .sidebar .brand { margin-block-end: 12px; }
+  .sidebar nav { display: flex; flex-wrap: wrap; }
+  .sidebar-bottom { margin-block-start: 12px; }
+  html[data-mode] main { margin-inline-start: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-mode] .primary, .book-card, .discovery-book { transition: none; }
+}
+
+html[data-mode] .settings-save {
+  background: var(--panel);
+  border-color: var(--hairline);
+  box-shadow: var(--quiet-shadow);
+}
+
+html[data-mode] .theme-switch { color: var(--accent-strong); }
+
+html[data-mode] .topbar { justify-content: flex-end; }

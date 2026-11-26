@@ -1,11 +1,58 @@
 import AppKit
-let image=NSImage(size:NSSize(width:1024,height:1024)); image.lockFocus()
-let rect=NSRect(x:70,y:70,width:884,height:884)
-let tile=NSBezierPath(roundedRect:rect,xRadius:210,yRadius:210)
-NSGradient(colors:[NSColor(calibratedWhite:0.97,alpha:1),NSColor(calibratedRed:0.94,green:0.66,blue:0.42,alpha:1)])!.draw(in:tile,angle:-65)
-NSColor.white.withAlphaComponent(0.8).setStroke();tile.lineWidth=4;tile.stroke()
-let disk=NSBezierPath(ovalIn:NSRect(x:276,y:276,width:472,height:472))
-let ink=NSColor(calibratedRed:0.29,green:0.13,blue:0.08,alpha:1)
-NSGraphicsContext.saveGraphicsState();NSBezierPath(rect:NSRect(x:250,y:250,width:524,height:262)).addClip();ink.setFill();disk.fill();NSGraphicsContext.restoreGraphicsState()
-ink.setStroke();disk.lineWidth=34;disk.stroke()
-image.unlockFocus();let data=NSBitmapImageRep(data:image.tiffRepresentation!)!.representation(using:.png,properties:[:])!;try! data.write(to:URL(fileURLWithPath:CommandLine.arguments[1]))
+
+let size = 1024
+let bitmap = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: size, pixelsHigh: size,
+                              bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
+                              colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
+NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: bitmap)
+NSGraphicsContext.current?.imageInterpolation = .high
+
+func ink(_ hex: UInt32) -> NSColor {
+    NSColor(srgbRed: CGFloat(hex >> 16 & 255) / 255, green: CGFloat(hex >> 8 & 255) / 255,
+            blue: CGFloat(hex & 255) / 255, alpha: 1)
+}
+
+let tile = NSBezierPath(roundedRect: NSRect(x: 64, y: 64, width: 896, height: 896),
+                        xRadius: 203, yRadius: 203)
+NSGradient(colors: [ink(0xFFF3E3), ink(0xDDCEF6), ink(0xA89ACF)])!.draw(in: tile, angle: -54)
+ink(0xFFFFFF).withAlphaComponent(0.75).setStroke()
+tile.lineWidth = 5
+tile.stroke()
+
+let halo = NSBezierPath(ovalIn: NSRect(x: 236, y: 225, width: 552, height: 552))
+ink(0xFDF2F8).withAlphaComponent(0.58).setFill()
+halo.fill()
+
+let band = NSBezierPath()
+band.move(to: NSPoint(x: 299, y: 458))
+band.curve(to: NSPoint(x: 512, y: 703), controlPoint1: NSPoint(x: 299, y: 610),
+           controlPoint2: NSPoint(x: 376, y: 703))
+band.curve(to: NSPoint(x: 725, y: 458), controlPoint1: NSPoint(x: 648, y: 703),
+           controlPoint2: NSPoint(x: 725, y: 610))
+band.lineWidth = 39
+band.lineCapStyle = .round
+ink(0x493363).setStroke()
+band.stroke()
+
+for x in [278, 646] {
+    let pad = NSBezierPath(roundedRect: NSRect(x: x, y: 355, width: 100, height: 146),
+                           xRadius: 49, yRadius: 49)
+    NSGradient(starting: ink(0x775892), ending: ink(0x493363))!.draw(in: pad, angle: -85)
+}
+
+let smile = NSBezierPath()
+smile.move(to: NSPoint(x: 458, y: 436))
+smile.curve(to: NSPoint(x: 566, y: 436), controlPoint1: NSPoint(x: 478, y: 394),
+            controlPoint2: NSPoint(x: 546, y: 394))
+smile.lineWidth = 22
+smile.lineCapStyle = .round
+ink(0x9B5A72).setStroke()
+smile.stroke()
+for x in [445, 553] {
+    let eye = NSBezierPath(ovalIn: NSRect(x: x, y: 488, width: 26, height: 26))
+    ink(0x493363).setFill()
+    eye.fill()
+}
+
+let png = bitmap.representation(using: .png, properties: [:])!
+try png.write(to: URL(fileURLWithPath: CommandLine.arguments[1]))
