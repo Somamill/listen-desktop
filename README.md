@@ -55,3 +55,7 @@ uv pip install --python .venv/bin/python pytest
 The app wraps an authenticated loopback Flask/Waitress service in a native AppKit/WebKit window. Credentials use the macOS credential store. Fresh-install tests use an isolated data directory. See [architecture/setup](docs/DEVELOPMENT.md), [privacy](docs/PRIVACY.md), [source extraction and compatibility](docs/EXTRACTION.md), [support](https://github.com/Somamill/listen-desktop/issues) and [license](LICENSE).
 
 GitHub Actions remain disabled. Build, test and signing automation is local; no hosted checks or automated Store delivery are enabled.
+
+### Standalone downloads on Apple silicon
+
+Build with `--embedded-engine` to include [libtorrent](https://www.libtorrent.org/). This optional macOS 15+ build runs torrents without another client. Select the built-in engine in Settings and configure your SOCKS5 endpoint. See [standalone engine setup and limits](docs/DEVELOPMENT.md#standalone-torrent-engine).
