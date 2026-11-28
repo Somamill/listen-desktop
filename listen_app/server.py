@@ -192,8 +192,11 @@ def create_app():
 
     @app.get('/api/update')
     def check_update():
-        from .updates import check
-        try:return jsonify(check(force=request.args.get('cached') != '1'))
+        from .updates import cached,check
+        try:
+            if request.args.get('cached')=='1':
+                return jsonify(cached() or {'available':False})
+            return jsonify(check(force=True))
         except Exception:return jsonify(error='Could not check GitHub releases. Please try again later.'),503
     @app.post('/api/folder')
     def choose_folder():
