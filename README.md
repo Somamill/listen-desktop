@@ -1,5 +1,11 @@
 # listen.
 
+Independent Apple silicon Mac audiobook catalogue and discovery app with local library and external client handoff.
+
+[Mac releases](https://github.com/Somamill/listen-desktop/releases) · [Open an issue](https://github.com/Somamill/listen-desktop/issues)
+
+**Documentation:** English · [日本語](OVERVIEW.ja.md) · [Deutsch](OVERVIEW.de.md)
+
 <img src="listen_app/static/images/app-icon.png" width="96" alt="listen. steel-blue waveform icon">
 
 [![Issues: Open](https://img.shields.io/badge/Issues-Open-26374D?style=flat&logo=github&logoColor=white)](https://github.com/Somamill/listen-desktop/issues) [![Reddit: Max on dot.](https://img.shields.io/badge/Reddit-Max%20on%20dot.-AD3000?style=flat&logo=reddit&logoColor=white)](https://www.reddit.com/user/dot-app/)
@@ -8,7 +14,7 @@
 
 Audiobook discovery, torrent-client handoff and a local library for macOS.
 
-**Independent from [sovo.](https://github.com/Somamill/sovo), the native Apple audiobook player.** listen. does not install, replace or use sovo.’s library.
+**Independent from [sovo.](https://apps.apple.com/app/id6834434329), the native Apple audiobook player.** listen. does not install, replace or use sovo.’s library.
 
 ![Liquid Glass listen. Settings in light mode](docs/images/desktop-refresh-settings.png)
 
