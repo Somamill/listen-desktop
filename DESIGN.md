@@ -1,6 +1,6 @@
 # listen. desktop design
 
-Independent audiobook discovery and library app, separate from sovo. and dot. Slate blue and cool neutrals, quiet glass surfaces, readable system typography and cover-led results. Existing discovery, search, client settings and library remain Operate/Read interfaces; no promotional hero inside app screens.
+Independent audiobook discovery and library app, separate from sovo. and dot. Porcelain surfaces, cobalt actions, and navy-slate dark mode, readable system typography and cover-led results. Existing discovery, search, client settings and library remain Operate/Read interfaces; no promotional hero inside app screens.
 
 Use stable semantic tokens, visible keyboard focus, native window/titlebar and real errors with recovery. Respect reduced motion and RTL. Public screenshots contain permitted fixtures, never private owner libraries. UI metadata names/audio languages are separate from interface language. Impeccable/Hallmark assess the web surface; native launch, window and menu checks remain separate.
 
@@ -10,6 +10,6 @@ All component colors and font families are declared in local tokens; no shared s
 
 ## Liquid Glass desktop
 
-Keep the Liquid Glass treatment on navigation, search, dialogs, and the floating settings action bar. These layers sit above solid reading and data surfaces. Use system typography, short route headings and a neutral sound-aperture mark. The sidebar is inset from the window and mirrors for RTL. Reduced transparency replaces material with an opaque surface, and reduced motion removes authored transitions. The Mac icon and browser PNG are generated from the same Swift source.
+Keep the Liquid Glass treatment on navigation, search, dialogs, and the floating settings action bar. These layers sit above solid reading and data surfaces. Use system typography, short route headings and a Open Groove mark. The sidebar is inset from the window and mirrors for RTL. Reduced transparency replaces material with an opaque surface, and reduced motion removes authored transitions. The Mac icon and browser PNG are generated from the same Swift source.
 
 About listen. uses the standard macOS About panel, with localized creator and feedback text and links for email, project source, Max’s Reddit profile and optional Ko-fi support. The project keeps its independent listen. identity.

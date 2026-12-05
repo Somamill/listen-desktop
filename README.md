@@ -6,7 +6,7 @@ Independent Apple silicon Mac audiobook catalogue and discovery app with local l
 
 **Documentation:** English · [日本語](OVERVIEW.ja.md) · [Deutsch](OVERVIEW.de.md)
 
-<img src="listen_app/static/images/app-icon.png" width="96" alt="listen. steel-blue waveform icon">
+<img src="listen_app/static/images/app-icon.png" width="96" alt="listen. Open Groove icon">
 
 [![Issues: Open](https://img.shields.io/badge/Issues-Open-26374D?style=flat&logo=github&logoColor=white)](https://github.com/Somamill/listen-desktop/issues) [![Reddit: Max on dot.](https://img.shields.io/badge/Reddit-Max%20on%20dot.-AD3000?style=flat&logo=reddit&logoColor=white)](https://www.reddit.com/user/dot-app/)
 
@@ -18,7 +18,9 @@ Audiobook discovery, torrent-client handoff and a local library for macOS.
 
 ![Liquid Glass listen. Settings in light mode](docs/images/desktop-refresh-settings.png)
 
-*Settings from the packaged Mac app, rendered with isolated data.*
+*Open Groove settings preview with isolated data.*
+
+[Dark-mode preview](docs/images/open-groove-downloads.png) · [Matching light and dark qBittorrent desktop themes](extras/qbittorrent/README.md)
 
 ## Install
 

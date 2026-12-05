@@ -1,21 +1,21 @@
 {
   "colors": {
-    "Palette.Window": "#14251f",
-    "Palette.WindowText": "#e6eadd",
-    "Palette.Base": "#1d3028",
-    "Palette.AlternateBase": "#14251f",
-    "Palette.Text": "#e6eadd",
-    "Palette.Button": "#1d3028",
-    "Palette.ButtonText": "#e6eadd",
-    "Palette.Highlight": "#365543",
-    "Palette.HighlightedText": "#e6eadd",
-    "Palette.Link": "#adc4a3",
-    "Palette.ToolTipBase": "#1d3028",
-    "Palette.ToolTipText": "#e6eadd",
-    "TransferList.Downloading": "#adc4a3",
-    "TransferList.Uploading": "#adc4a3",
-    "TransferList.Error": "#d86c59",
-    "TransferList.MissingFiles": "#d86c59",
-    "TransferList.Moving": "#c39154"
+    "Palette.Window": "#171a26",
+    "Palette.WindowText": "#f6f2e9",
+    "Palette.Base": "#222737",
+    "Palette.AlternateBase": "#171a26",
+    "Palette.Text": "#f6f2e9",
+    "Palette.Button": "#222737",
+    "Palette.ButtonText": "#f6f2e9",
+    "Palette.Highlight": "#354573",
+    "Palette.HighlightedText": "#f6f2e9",
+    "Palette.Link": "#afc3ff",
+    "Palette.ToolTipBase": "#222737",
+    "Palette.ToolTipText": "#f6f2e9",
+    "TransferList.Downloading": "#afc3ff",
+    "TransferList.Uploading": "#afc3ff",
+    "TransferList.Error": "#ffa8a1",
+    "TransferList.MissingFiles": "#ffa8a1",
+    "TransferList.Moving": "#e2b878"
   }
 }

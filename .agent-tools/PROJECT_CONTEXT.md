@@ -31,3 +31,7 @@ The independent desktop app adopts the shared README presentation guidance and o
 Direct release 0.5.0 supersedes the earlier signing blocker. Existing team Developer ID credentials signed the app and arm64 DMG through the non-graphical runner. Apple notarization, stapling and Gatekeeper passed. Distribute the notarized DMG through the independent GitHub release.
 
 Transfer cleanup now uses a cancellable idle event, serial completion, adaptive backoff and an authenticated redacted status endpoint. Pending jobs retain their on-disk format and are not cleared on temporary omissions, provider failures or shutdown. The independent instruction validator is part of the local requirements check. See [the transfer and packaging receipt](../docs/verification/transfer-monitor.md). This work does not change the signed 0.5.0 public release.
+
+## Open Groove
+
+The AppKit icon and web PNG use the approved Open Groove master. The desktop palette uses porcelain and cobalt, with navy slate in dark mode. The companion qBittorrent light and dark themes use the same palette through its existing Qt theme support. Packaging, local service, torrent routes and data ownership continue to use the existing paths.
