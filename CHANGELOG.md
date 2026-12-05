@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.2
+
+- Introduce the Open Groove icon and solid porcelain, cobalt and navy-slate appearances.
+- Simplify Discover, Settings, Downloads and the local library. Use compact book rows and keep transfer details expandable.
+- Update the repository screenshots and the optional qBittorrent light and dark themes.
+
 ## 0.6.1
 
 - Use the same steel-blue waveform artwork for the Mac application icon and browser surfaces.
