@@ -429,5 +429,20 @@
   "Send feedback": "إرسال ملاحظات",
   "Questions, ideas, and bug reports are welcome.": "نرحب بالأسئلة والأفكار وبلاغات الأخطاء.",
   "Max on Reddit": "Max على ريديت",
-  "Support Max on Ko-fi": "ادعم Max على Ko-fi"
+  "Support Max on Ko-fi": "ادعم Max على Ko-fi",
+  "Choose a torrent client": "اختيار عميل تورنت",
+  "Choose a client in Settings to send it audiobooks.": "اختر عميلًا من الإعدادات لإرسال الكتب الصوتية إليه.",
+  "Open Settings": "فتح الإعدادات",
+  "Import from Goodreads": "استيراد من Goodreads",
+  "Import a Goodreads CSV, paste a book link, or use a shelf open in Safari.": "استورد ملف CSV من Goodreads أو الصق رابط كتاب أو استخدم رفًا مفتوحًا في Safari.",
+  "Goodreads reading list": "قائمة القراءة في Goodreads",
+  "Popular audiobooks": "كتب صوتية رائجة",
+  "About torrent health": "حول توفر بيانات التورنت",
+  "No downloads": "لا توجد تنزيلات",
+  "No audiobooks in this folder": "لا توجد كتب صوتية في هذا المجلد",
+  "How library transfers work": "كيفية نقل الملفات إلى المكتبة",
+  "Discovery filters": "عوامل تصفية البحث",
+  "No matching audiobooks": "لا توجد كتب صوتية مطابقة",
+  "Window locked": "النافذة مقفلة",
+  "Search": "بحث"
 }

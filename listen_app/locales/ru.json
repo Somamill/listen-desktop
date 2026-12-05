@@ -429,5 +429,20 @@
   "Send feedback": "Отправить отзыв",
   "Questions, ideas, and bug reports are welcome.": "Приветствуются вопросы, идеи и сообщения об ошибках.",
   "Max on Reddit": "Max на Reddit",
-  "Support Max on Ko-fi": "Поддержать Max на Ko-fi"
+  "Support Max on Ko-fi": "Поддержать Max на Ko-fi",
+  "Choose a torrent client": "Выберите торрент-клиент",
+  "Choose a client in Settings to send it audiobooks.": "В настройках выберите клиент для отправки аудиокниг.",
+  "Open Settings": "Открыть настройки",
+  "Import from Goodreads": "Импорт из Goodreads",
+  "Import a Goodreads CSV, paste a book link, or use a shelf open in Safari.": "Импортируйте CSV из Goodreads, вставьте ссылку на книгу или выберите полку, открытую в Safari.",
+  "Goodreads reading list": "Список чтения Goodreads",
+  "Popular audiobooks": "Популярные аудиокниги",
+  "About torrent health": "О доступности торрента",
+  "No downloads": "Нет загрузок",
+  "No audiobooks in this folder": "В этой папке нет аудиокниг",
+  "How library transfers work": "Как файлы переносятся в библиотеку",
+  "Discovery filters": "Фильтры поиска",
+  "No matching audiobooks": "Подходящих аудиокниг нет",
+  "Window locked": "Окно заблокировано",
+  "Search": "Поиск"
 }

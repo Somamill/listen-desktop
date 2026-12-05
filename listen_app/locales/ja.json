@@ -429,5 +429,20 @@
   "Send feedback": "フィードバックを送る",
   "Questions, ideas, and bug reports are welcome.": "ご質問、ご提案、不具合の報告を歓迎します。",
   "Max on Reddit": "Reddit の Max",
-  "Support Max on Ko-fi": "Ko-fi で Max を支援"
+  "Support Max on Ko-fi": "Ko-fi で Max を支援",
+  "Choose a torrent client": "Torrentクライアントを選択",
+  "Choose a client in Settings to send it audiobooks.": "オーディオブックの送信先を設定で選択してください。",
+  "Open Settings": "設定を開く",
+  "Import from Goodreads": "Goodreadsから読み込む",
+  "Import a Goodreads CSV, paste a book link, or use a shelf open in Safari.": "GoodreadsのCSVを読み込むか、本のリンクを貼り付けるか、Safariで開いている本棚を選択します。",
+  "Goodreads reading list": "Goodreadsの読書リスト",
+  "Popular audiobooks": "人気のオーディオブック",
+  "About torrent health": "Torrentの入手状況について",
+  "No downloads": "ダウンロードはありません",
+  "No audiobooks in this folder": "このフォルダにオーディオブックはありません",
+  "How library transfers work": "ライブラリへ移動する仕組み",
+  "Discovery filters": "検索フィルタ",
+  "No matching audiobooks": "該当するオーディオブックはありません",
+  "Window locked": "ウインドウはロック中です",
+  "Search": "検索"
 }

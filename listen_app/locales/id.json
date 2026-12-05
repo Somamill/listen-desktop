@@ -429,5 +429,20 @@
   "Send feedback": "Kirim masukan",
   "Questions, ideas, and bug reports are welcome.": "Pertanyaan, ide, dan laporan masalah selalu diterima.",
   "Max on Reddit": "Max di Reddit",
-  "Support Max on Ko-fi": "Dukung Max di Ko-fi"
+  "Support Max on Ko-fi": "Dukung Max di Ko-fi",
+  "Choose a torrent client": "Pilih klien torrent",
+  "Choose a client in Settings to send it audiobooks.": "Pilih klien di Pengaturan untuk menerima buku audio.",
+  "Open Settings": "Buka Pengaturan",
+  "Import from Goodreads": "Impor dari Goodreads",
+  "Import a Goodreads CSV, paste a book link, or use a shelf open in Safari.": "Impor CSV dari Goodreads, tempel tautan buku, atau gunakan rak yang terbuka di Safari.",
+  "Goodreads reading list": "Daftar bacaan Goodreads",
+  "Popular audiobooks": "Buku audio populer",
+  "About torrent health": "Tentang ketersediaan torrent",
+  "No downloads": "Tidak ada unduhan",
+  "No audiobooks in this folder": "Tidak ada buku audio di folder ini",
+  "How library transfers work": "Cara memindahkan file ke perpustakaan",
+  "Discovery filters": "Filter pencarian",
+  "No matching audiobooks": "Tidak ada buku audio yang cocok",
+  "Window locked": "Jendela terkunci",
+  "Search": "Cari"
 }

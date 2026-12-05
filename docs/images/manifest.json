@@ -19,46 +19,46 @@
   },
   {
     "file": "desktop-refresh-settings.png",
-    "sha256": "1bea1df2a576b95ad53e1146c923c98d1d291e1f5fb0f5eff3a7fef1aa4ca6bb",
+    "sha256": "f2345fe50d471ae91cf96007ddf25a186ab09238f2258e8243a152d60eb63fb2",
     "app_version": "0.6.1",
     "design": "Open Groove",
     "platform": "Chromium on macOS",
     "appearance": "light",
     "locale": "en",
-    "capture": "authenticated loopback with isolated QA profile",
+    "capture": "opaque Open Groove layout with isolated QA profile",
     "rights": "original app UI and icon; no owner library or third-party art"
   },
   {
     "file": "desktop-refresh-arabic.png",
-    "sha256": "6e502e75fdb21a886267fcaf973a6303a9f4f7f7a939d94572ec4e4c112acdf0",
+    "sha256": "07044581f3cd56c310e9ee2a240dc0ba6c5fe23f26bfcbfa3f1c8320bbef3481",
     "app_version": "0.6.1",
     "design": "Open Groove",
     "platform": "Chromium on macOS",
     "appearance": "dark",
     "locale": "ar",
-    "capture": "authenticated loopback with isolated QA profile",
+    "capture": "opaque Open Groove layout with isolated QA profile",
     "rights": "original app UI and icon; no owner library or third-party art"
   },
   {
-    "file": "liquid-glass-search.png",
-    "sha256": "87e665678df9d8f012cc1404a5769a24d34fcb844f1af1beb74acd0d491dbc0d",
+    "file": "open-groove-search.png",
+    "sha256": "3a9d64dbf91b0a96862c035ef41952a90c2d5eb8737f2f2c1ce60b9586262d91",
     "app_version": "0.6.1",
     "design": "Open Groove",
     "platform": "Chromium on macOS",
     "appearance": "light",
     "locale": "en",
-    "capture": "authenticated loopback with isolated QA profile",
+    "capture": "opaque Open Groove layout with isolated QA profile",
     "rights": "original app UI and icon; no owner library or third-party art"
   },
   {
     "file": "open-groove-downloads.png",
-    "sha256": "a356fe423df3227f6b43a85e67e98d4c82797e13ca1c3c2a9840034976a7f727",
+    "sha256": "79b37ad40219c45b9c24e8665b6b6f3bfa9bbd57a304538995f93fc4f290c907",
     "app_version": "0.6.1",
     "design": "Open Groove",
     "platform": "Chromium on macOS",
     "appearance": "dark",
     "locale": "en",
-    "capture": "authenticated loopback with isolated QA profile",
+    "capture": "opaque Open Groove layout with isolated QA profile",
     "rights": "original app UI and icon; no owner library or third-party art"
   }
 ]

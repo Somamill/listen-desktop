@@ -22,7 +22,7 @@ html[data-listen-theme] .topbar > span { text-transform: none;  color: var(--lis
 html[data-listen-theme] .primary { background: var(--listen-accent); color: var(--listen-on-accent); border: 0; border-radius: var(--listen-radius-control); min-height: 44px; font-size: 14px; }
 html[data-listen-theme] .secondary, html[data-listen-theme] .settings-input, html[data-listen-theme] .settings-row select { border-radius: var(--listen-radius-control); min-height: 44px; font-size: 14px; }
 html[data-listen-theme] .settings-input { color: var(--listen-text); background: var(--listen-surface); border-color: var(--listen-border); }
-html[data-listen-theme] .settings-card, html[data-listen-theme] .glass, html[data-listen-theme] dialog { border-radius: var(--listen-radius-card); }
+html[data-listen-theme] .settings-card, html[data-listen-theme] .panel, html[data-listen-theme] dialog { border-radius: var(--listen-radius-card); }
 html[data-listen-theme] dialog { background: var(--listen-surface); color: var(--listen-text); border-color: var(--listen-border); }
 html[data-listen-theme] .settings-hint, html[data-listen-theme] .dialog-note, html[data-listen-theme] .connection-control, html[data-listen-theme] .lock-control { color: var(--listen-secondaryText); }
 html[data-listen-theme] .reading-shelf-tabs button.active { background: var(--listen-accent); color: var(--listen-on-accent); }
