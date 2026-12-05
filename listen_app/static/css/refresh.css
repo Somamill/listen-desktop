@@ -1,26 +1,29 @@
-/* Hallmark: Liquid Glass desktop redesign; glass navigation over a restrained blue-gray workspace. */
-/* Critique: the active route and search action remain clear at the minimum native width. */
-/* Independent listen. desktop palette, mapped to semantic interface roles. */
+/* Open Groove: porcelain and cobalt, with glass reserved for navigation and controls. */
 :root {
-  --canvas: #e9eef3;
-  --panel: #f9fbfd;
-  --sidebar-panel: #f2f7fce0;
-  --text-strong: #162330;
-  --text-quiet: #4b5c6c;
-  --hairline: #b5c5d488;
-  --control-line: #71879a;
-  --selection: #d6e4f1;
-  --accent-strong: #284b68;
-  --action-text: #f6fbff;
-  --focus: #285877;
-  --quiet-shadow: 0 6px 24px #172d4010;
+  --canvas: #f0ece3;
+  --panel: #fffcf6;
+  --sidebar-panel: #f8f4eae8;
+  --text-strong: #22283a;
+  --text-quiet: #535b70;
+  --hairline: #b1a99b88;
+  --control-line: #777583;
+  --selection: #dde6ff;
+  --selection-ink: #203e96;
+  --quiet-action: #f0f3fb;
+  --disabled-surface: #eae7e0;
+  --disabled-text: #66687a;
+  --disabled-line: #b2aa9e;
+  --accent-strong: #244aae;
+  --action-text: #fffcf6;
+  --focus: #244aae;
+  --quiet-shadow: 0 6px 24px #25325310;
   --sidebar-width: 212px;
   --chrome-gap: 12px;
   --glass-edge: #ffffffdb;
-  --glass-panel: #f6faffd6;
+  --glass-panel: #fffcf5e0;
   --glass-highlight: #ffffff9e;
-  --light-field: #ccdfefbb;
-  --glass-shadow: 0 8px 18px #1c385522, inset 0 1px var(--glass-edge);
+  --light-field: #e1e7f8b8;
+  --glass-shadow: 0 8px 18px #26366420, inset 0 1px var(--glass-edge);
   --glass-filter: blur(24px) saturate(1.4);
   --control-face: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
   --space-4: 16px;
@@ -32,39 +35,52 @@
 }
 
 html[data-mode="dark"] {
-  --canvas: #131b23;
-  --panel: #1c2833;
-  --sidebar-panel: #202c37de;
-  --text-strong: #edf4fa;
-  --text-quiet: #b2c3d1;
-  --hairline: #5f778b72;
-  --control-line: #829bb1;
-  --selection: #324a60;
-  --accent-strong: #b9d9f2;
-  --action-text: #172e40;
-  --focus: #bee5ff;
-  --quiet-shadow: 0 6px 22px #060e1833;
-  --glass-edge: #c7e6ff32;
-  --glass-panel: #223343d9;
-  --glass-highlight: #9dccf018;
-  --light-field: #334d648e;
-  --glass-shadow: 0 8px 18px #070e2080, inset 0 1px var(--glass-edge);
+  --canvas: #171a26;
+  --panel: #222737;
+  --sidebar-panel: #222838e8;
+  --text-strong: #f6f2e9;
+  --text-quiet: #bbc2d7;
+  --hairline: #7180a174;
+  --control-line: #9099b5;
+  --selection: #354573;
+  --selection-ink: #e7edff;
+  --quiet-action: #2a334c;
+  --disabled-surface: #2c3242;
+  --disabled-text: #a6aec2;
+  --disabled-line: #6a7289;
+  --accent-strong: #afc3ff;
+  --action-text: #151d36;
+  --focus: #b4c5ff;
+  --quiet-shadow: 0 6px 22px #05091244;
+  --glass-edge: #abbcff38;
+  --glass-panel: #282f44e6;
+  --glass-highlight: #a2b4ff16;
+  --light-field: #34467e80;
+  --glass-shadow: 0 8px 18px #05091480, inset 0 1px var(--glass-edge);
 }
 
 html,
 body { overflow-x: clip; }
 
 html[data-mode] body {
-  background: radial-gradient(ellipse at 0 0, var(--light-field), transparent 58%), var(--canvas);
+  background: radial-gradient(ellipse at 0 0, var(--light-field), transparent 65%), var(--canvas);
   color: var(--text-strong);
   font-family: var(--control-face);
 }
 
-html[data-mode] {
+html[data-listen-theme][data-mode] {
   --ink: var(--text-strong);
   --muted: var(--text-quiet);
   --line: var(--hairline);
+  --accent: var(--accent-strong);
+  --listen-accent: var(--accent-strong);
   --listen-accent-listen: var(--accent-strong);
+  --listen-background: var(--canvas);
+  --listen-surface: var(--panel);
+  --listen-border: var(--hairline);
+  --listen-disabled-surface: var(--disabled-surface);
+  --listen-disabled-text: var(--disabled-text);
+  --listen-disabled-border: var(--disabled-line);
   --listen-text: var(--text-strong);
   --listen-secondaryText: var(--text-quiet);
   --listen-control-border: var(--control-line);
@@ -95,7 +111,7 @@ html[data-mode] main {
 
 .sidebar .brand { gap: 12px; margin-block-end: var(--space-8); }
 .sidebar .brand img { inline-size: 40px; block-size: 40px; border-radius: 12px; box-shadow: none; }
-.sidebar .wordmark { color: var(--text-strong); font: 650 26px/1 var(--control-face); letter-spacing: -.04em; }
+.sidebar .wordmark { color: var(--text-strong); font: 680 27px/1 var(--control-face); letter-spacing: -.04em; }
 .sidebar nav { display: grid; gap: 4px; }
 html[data-mode] .sidebar nav a {
   min-block-size: 42px;
@@ -114,6 +130,7 @@ html[data-mode] .sidebar nav a[aria-current="page"] {
 }
 html[data-mode] .sidebar nav a[aria-current="page"] {
   border-color: var(--glass-edge);
+  color: var(--selection-ink);
   font-weight: 650;
   box-shadow: inset 0 1px var(--glass-edge);
 }
@@ -174,7 +191,30 @@ html[data-mode] .health-explainer h2, html[data-mode] dialog h2 {
   color: var(--text-strong);
   font: 630 19px/1.25 var(--control-face);
 }
-html[data-mode] .settings-row select { color: var(--text-strong); border-color: var(--control-line); }
+html[data-mode] :is(.settings-row select, .download-toolbar select) {
+  background: var(--panel);
+  color: var(--text-strong);
+  border-color: var(--control-line);
+}
+html[data-mode] :is(.empty-orbit, .line-art) {
+  color: var(--accent-strong);
+  background: var(--quiet-action);
+  border-color: var(--hairline);
+}
+html[data-mode] .health-wave i { background-color: var(--accent-strong); }
+html[data-mode] .language-chips span {
+  background: var(--quiet-action);
+  color: var(--text-quiet);
+  border-color: var(--hairline);
+}
+html[data-mode] .language-chips input:checked + span {
+  background: var(--selection);
+  color: var(--selection-ink);
+  border-color: var(--control-line);
+}
+html[data-mode] .language-chips input:focus-visible + span {
+  outline-color: var(--focus);
+}
 html[data-mode] .catalog-filter-note { color: var(--text-quiet); background: var(--glass-panel); border-color: var(--hairline); }
 
 html[data-mode] .settings-card { margin-block-end: var(--space-4); }
@@ -191,10 +231,21 @@ html[data-mode] .primary {
   font-size: 13px;
   transition: filter 120ms ease-out;
 }
-html[data-mode] .primary:not(:disabled):hover { filter: brightness(.91); }
-html[data-mode] .primary:not(:disabled):active { filter: brightness(.84); }
+html[data-mode] .primary:not(:disabled):hover { filter: brightness(1.12); }
+html[data-mode] .primary:not(:disabled):active { filter: brightness(.92); }
 html[data-mode] .secondary,
 html[data-mode] .settings-input { border-color: var(--control-line); }
+
+html[data-mode] .secondary {
+  background: var(--quiet-action);
+  color: var(--text-strong);
+}
+html[data-mode] .secondary:not(:disabled):hover {
+  background: var(--selection);
+  color: var(--selection-ink);
+}
+html[data-mode] :is(input, select, button) { accent-color: var(--accent-strong); }
+html[data-mode] ::selection { background: var(--selection); color: var(--selection-ink); }
 
 html[data-mode] :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 html[data-mode] .search-form:focus-within { outline: 2px solid var(--focus); outline-offset: 3px; }
@@ -219,9 +270,10 @@ html[data-mode] .search-form:focus-within { outline: 2px solid var(--focus); out
 }
 
 
-html[data-mode] .search-form input[name="query"] {
+html[data-mode] body .search-form input[name="query"] {
   color: var(--text-strong);
-  border: 0;
+  border: 0 !important;
+  background: transparent;
   padding-inline: var(--space-4);
 }
 
