@@ -20,7 +20,7 @@ Audiobook discovery, torrent-client handoff and a local library for macOS.
 
 *Open Groove settings preview with isolated data.*
 
-[Dark-mode preview](docs/images/open-groove-downloads.png) · [Matching light and dark qBittorrent desktop themes](extras/qbittorrent/README.md)
+[Search](docs/images/open-groove-search.png) · [Dark mode](docs/images/open-groove-downloads.png) · [Matching light and dark qBittorrent desktop themes](extras/qbittorrent/README.md)
 
 ## Install
 
