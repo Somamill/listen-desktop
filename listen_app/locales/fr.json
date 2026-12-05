@@ -429,5 +429,20 @@
   "Send feedback": "Envoyer un commentaire",
   "Questions, ideas, and bug reports are welcome.": "Vos questions, idées et signalements de bugs sont les bienvenus.",
   "Max on Reddit": "Max sur Reddit",
-  "Support Max on Ko-fi": "Soutenir Max sur Ko-fi"
+  "Support Max on Ko-fi": "Soutenir Max sur Ko-fi",
+  "Choose a torrent client": "Choisir un client torrent",
+  "Choose a client in Settings to send it audiobooks.": "Choisissez dans Réglages le client qui recevra les livres audio.",
+  "Open Settings": "Ouvrir les réglages",
+  "Import from Goodreads": "Importer depuis Goodreads",
+  "Import a Goodreads CSV, paste a book link, or use a shelf open in Safari.": "Importez un CSV Goodreads, collez le lien d’un livre ou utilisez une étagère ouverte dans Safari.",
+  "Goodreads reading list": "Liste de lecture Goodreads",
+  "Popular audiobooks": "Livres audio populaires",
+  "About torrent health": "Disponibilité du torrent",
+  "No downloads": "Aucun téléchargement",
+  "No audiobooks in this folder": "Aucun livre audio dans ce dossier",
+  "How library transfers work": "Transfert vers la bibliothèque",
+  "Discovery filters": "Filtres de recherche",
+  "No matching audiobooks": "Aucun livre audio correspondant",
+  "Window locked": "Fenêtre verrouillée",
+  "Search": "Rechercher"
 }

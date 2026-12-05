@@ -429,5 +429,20 @@
   "Send feedback": "发送反馈",
   "Questions, ideas, and bug reports are welcome.": "欢迎提出问题、分享想法或报告错误。",
   "Max on Reddit": "Max 的 Reddit",
-  "Support Max on Ko-fi": "在 Ko-fi 支持 Max"
+  "Support Max on Ko-fi": "在 Ko-fi 支持 Max",
+  "Choose a torrent client": "选择 Torrent 客户端",
+  "Choose a client in Settings to send it audiobooks.": "在设置中选择接收有声书的客户端。",
+  "Open Settings": "打开设置",
+  "Import from Goodreads": "从 Goodreads 导入",
+  "Import a Goodreads CSV, paste a book link, or use a shelf open in Safari.": "导入 Goodreads CSV、粘贴图书链接，或使用 Safari 中打开的书架。",
+  "Goodreads reading list": "Goodreads 阅读清单",
+  "Popular audiobooks": "热门有声书",
+  "About torrent health": "关于 Torrent 可用性",
+  "No downloads": "暂无下载",
+  "No audiobooks in this folder": "此文件夹中没有有声书",
+  "How library transfers work": "文件如何移入资料库",
+  "Discovery filters": "搜索筛选",
+  "No matching audiobooks": "没有匹配的有声书",
+  "Window locked": "窗口已锁定",
+  "Search": "搜索"
 }

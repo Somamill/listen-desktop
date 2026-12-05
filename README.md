@@ -16,7 +16,7 @@ Audiobook discovery, torrent-client handoff and a local library for macOS.
 
 **Independent from [sovo.](https://apps.apple.com/app/id6834434329), the native Apple audiobook player.** listen. does not install, replace or use sovo.’s library.
 
-![Liquid Glass listen. Settings in light mode](docs/images/desktop-refresh-settings.png)
+![listen. settings in light mode](docs/images/desktop-refresh-settings.png)
 
 *Open Groove settings preview with isolated data.*
 

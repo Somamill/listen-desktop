@@ -1,11 +1,11 @@
-/* Open Groove: porcelain and cobalt, with glass reserved for navigation and controls. */
+/* Open Groove: solid porcelain and navy-slate surfaces with cobalt controls. */
 :root {
   --canvas: #f0ece3;
   --panel: #fffcf6;
-  --sidebar-panel: #f8f4eae8;
+  --sidebar-panel: #f6f2e9;
   --text-strong: #22283a;
   --text-quiet: #535b70;
-  --hairline: #b1a99b88;
+  --hairline: #cfc8ba;
   --control-line: #777583;
   --selection: #dde6ff;
   --selection-ink: #203e96;
@@ -16,31 +16,25 @@
   --accent-strong: #244aae;
   --action-text: #fffcf6;
   --focus: #244aae;
-  --quiet-shadow: 0 6px 24px #25325310;
-  --sidebar-width: 212px;
+  --sidebar-width: 210px;
   --chrome-gap: 12px;
-  --glass-edge: #ffffffdb;
-  --glass-panel: #fffcf5e0;
-  --glass-highlight: #ffffff9e;
-  --light-field: #e1e7f8b8;
-  --glass-shadow: 0 8px 18px #26366420, inset 0 1px var(--glass-edge);
-  --glass-filter: blur(24px) saturate(1.4);
   --control-face: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
   --space-4: 16px;
   --space-6: 24px;
   --space-8: 32px;
   --space-12: 48px;
-  --control-radius: 10px;
-  --panel-radius: 16px;
+  --control-radius: 6px;
+  --panel-radius: 8px;
+  --dialog-scrim: #11172580;
 }
 
 html[data-mode="dark"] {
   --canvas: #171a26;
   --panel: #222737;
-  --sidebar-panel: #222838e8;
+  --sidebar-panel: #222737;
   --text-strong: #f6f2e9;
   --text-quiet: #bbc2d7;
-  --hairline: #7180a174;
+  --hairline: #434c64;
   --control-line: #9099b5;
   --selection: #354573;
   --selection-ink: #e7edff;
@@ -51,19 +45,13 @@ html[data-mode="dark"] {
   --accent-strong: #afc3ff;
   --action-text: #151d36;
   --focus: #b4c5ff;
-  --quiet-shadow: 0 6px 22px #05091244;
-  --glass-edge: #abbcff38;
-  --glass-panel: #282f44e6;
-  --glass-highlight: #a2b4ff16;
-  --light-field: #34467e80;
-  --glass-shadow: 0 8px 18px #05091480, inset 0 1px var(--glass-edge);
 }
 
 html,
 body { overflow-x: clip; }
 
 html[data-mode] body {
-  background: radial-gradient(ellipse at 0 0, var(--light-field), transparent 65%), var(--canvas);
+  background: var(--canvas);
   color: var(--text-strong);
   font-family: var(--control-face);
 }
@@ -88,22 +76,20 @@ html[data-listen-theme][data-mode] {
 }
 
 html[data-mode] .sidebar {
-  inset: var(--chrome-gap) auto var(--chrome-gap) var(--chrome-gap);
+  inset: 0 auto 0 0;
   width: var(--sidebar-width);
-  background: linear-gradient(135deg, var(--glass-highlight), transparent 63%), var(--sidebar-panel);
-  border: 1px solid var(--glass-edge);
-  border-radius: 20px;
+  background: var(--sidebar-panel);
+  border: 0;
+  border-inline-end: 1px solid var(--hairline);
+  border-radius: 0;
   padding: var(--space-4);
-  box-shadow: var(--glass-shadow);
-  backdrop-filter: var(--glass-filter);
-  -webkit-backdrop-filter: var(--glass-filter);
 }
 
-html[dir="rtl"][data-mode] .sidebar { inset: var(--chrome-gap) var(--chrome-gap) var(--chrome-gap) auto; }
+html[dir="rtl"][data-mode] .sidebar { inset: 0 0 0 auto; }
 
 html[data-mode] main {
   margin: 0;
-  margin-inline-start: calc(var(--sidebar-width) + var(--chrome-gap));
+  margin-inline-start: var(--sidebar-width);
   padding-inline: var(--space-12);
   padding-block-end: var(--space-12);
   max-width: 1512px;
@@ -129,23 +115,21 @@ html[data-mode] .sidebar nav a[aria-current="page"] {
   color: var(--text-strong);
 }
 html[data-mode] .sidebar nav a[aria-current="page"] {
-  border-color: var(--glass-edge);
+  border-color: var(--hairline);
   color: var(--selection-ink);
   font-weight: 650;
-  box-shadow: inset 0 1px var(--glass-edge);
 }
 
 html[data-mode] .topbar {
-  height: 52px;
+  height: 44px;
   border: 0;
   justify-content: flex-end;
 }
 html[data-mode] .theme-switch {
   color: var(--accent-strong);
-  background: var(--glass-panel);
-  border: 1px solid var(--glass-edge);
-  border-radius: 100px;
-  box-shadow: var(--glass-shadow);
+  background: var(--panel);
+  border: 1px solid var(--hairline);
+  border-radius: var(--control-radius);
   inline-size: 40px;
   block-size: 36px;
 }
@@ -161,33 +145,37 @@ html[data-mode] .theme-switch {
   min-width: 0;
 }
 .hero + .results { margin-block-start: var(--space-8); }
-.discovery-hero { grid-template-columns: minmax(0, 1fr) minmax(216px, .68fr); gap: var(--space-8); }
+.discovery-hero { display: block; padding-block-end: var(--space-4); }
 
-html[data-mode] .glass,
+html[data-mode] .panel,
 html[data-mode] dialog {
   background: var(--panel);
   border: 1px solid var(--hairline);
   border-radius: var(--panel-radius);
-  box-shadow: var(--quiet-shadow);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
 }
 
-html[data-mode] .search-form,
-html[data-mode] .settings-save,
-html[data-mode] dialog {
-  background: linear-gradient(135deg, var(--glass-highlight), transparent 72%), var(--glass-panel);
-  border: 1px solid var(--glass-edge);
-  box-shadow: var(--glass-shadow);
-  backdrop-filter: var(--glass-filter);
-  -webkit-backdrop-filter: var(--glass-filter);
+html[data-mode] .search-form {
+  margin-block-start: var(--space-6);
+  border: 1px solid var(--control-line);
+  border-radius: var(--panel-radius);
+  background: var(--panel);
 }
-html[data-mode] .search-form { margin-block-start: var(--space-6); border-radius: 18px; }
+html[data-mode] .settings-save {
+  position: sticky;
+  inset-inline: auto;
+  bottom: 0;
+  margin-block-start: var(--space-4);
+  padding: 12px 0;
+  border: 0;
+  border-block-start: 1px solid var(--hairline);
+  border-radius: 0;
+  background: var(--canvas);
+}
 html[data-mode] .primary,
 html[data-mode] .secondary { min-block-size: 36px; }
 html[data-mode] .settings-card h2, html[data-mode] .results-heading h2,
 html[data-mode] .empty-editorial h2, html[data-mode] .empty-download h2,
-html[data-mode] .health-explainer h2, html[data-mode] dialog h2 {
+html[data-mode] dialog h2 {
   color: var(--text-strong);
   font: 630 19px/1.25 var(--control-face);
 }
@@ -196,12 +184,6 @@ html[data-mode] :is(.settings-row select, .download-toolbar select) {
   color: var(--text-strong);
   border-color: var(--control-line);
 }
-html[data-mode] :is(.empty-orbit, .line-art) {
-  color: var(--accent-strong);
-  background: var(--quiet-action);
-  border-color: var(--hairline);
-}
-html[data-mode] .health-wave i { background-color: var(--accent-strong); }
 html[data-mode] .language-chips span {
   background: var(--quiet-action);
   color: var(--text-quiet);
@@ -215,10 +197,20 @@ html[data-mode] .language-chips input:checked + span {
 html[data-mode] .language-chips input:focus-visible + span {
   outline-color: var(--focus);
 }
-html[data-mode] .catalog-filter-note { color: var(--text-quiet); background: var(--glass-panel); border-color: var(--hairline); }
+html[data-mode] .catalog-filter-note { color: var(--text-quiet); background: var(--quiet-action); border-color: var(--hairline); }
 
-html[data-mode] .settings-card { margin-block-end: var(--space-4); }
-html[data-mode] .settings-card-heading > span { color: var(--accent-strong); }
+html[data-mode] .settings-card {
+  margin-block-end: var(--space-4);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+html[data-mode] .settings-card-heading {
+  margin-block-start: var(--space-4);
+  padding-block: 12px 4px;
+  border: 0;
+}
 html[data-mode] .settings-card-heading,
 html[data-mode] .settings-row,
 html[data-mode] .download-item { border-color: var(--hairline); }
@@ -227,7 +219,6 @@ html[data-mode] .primary {
   border-radius: var(--control-radius);
   background: var(--accent-strong);
   color: var(--action-text);
-  box-shadow: none;
   font-size: 13px;
   transition: filter 120ms ease-out;
 }
@@ -254,7 +245,6 @@ html[data-mode] .search-form:focus-within { outline: 2px solid var(--focus); out
 @media (max-width: 960px) {
   :root { --sidebar-width: 176px; }
   html[data-mode] main { padding-inline: var(--space-6); }
-  .discovery-hero { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
 }
 
 @media (max-width: 710px) {
@@ -290,18 +280,57 @@ html[data-mode] .search-tools > * {
   margin: 0;
 }
 
-html[data-native-reduce-transparency="true"][data-mode] {
-  --sidebar-panel: var(--panel);
-  --glass-panel: var(--panel);
-  --glass-highlight: transparent;
-  --glass-filter: none;
+html[data-mode] .page-help {
+  border-block-start: 1px solid var(--hairline);
+  margin-block-start: var(--space-6);
+  padding-block: 12px;
+  color: var(--text-quiet);
+  font-size: 13px;
 }
+.page-help summary { cursor: pointer; width: fit-content; }
+.page-help p { max-inline-size: 70ch; margin-block-end: 0; }
+html[data-mode] dialog::backdrop { background: var(--dialog-scrim); }
+html[data-mode] dialog { color: var(--text-strong); }
+html[data-mode] .download-controls { margin-block-end: 12px; }
+html[data-mode] .empty-download { padding: var(--space-8) var(--space-6); text-align: start; }
+html[data-mode] .empty-download p { margin-inline: 0; }
 
-@media (prefers-reduced-transparency: reduce) {
-  html[data-mode] {
-    --sidebar-panel: var(--panel);
-    --glass-panel: var(--panel);
-    --glass-highlight: transparent;
-    --glass-filter: none;
-  }
+
+html[data-mode] [hidden] { display: none !important; }
+html[data-mode] .goodreads-sync-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
 }
+.goodreads-sync-bar > div { flex: 1 1 240px; }
+.goodreads-sync-bar small:empty { display: none; }
+.starter-list { border-block-start: 1px solid var(--hairline); }
+.starter-book {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-block: 14px;
+  border-block-end: 1px solid var(--hairline);
+}
+.starter-cover {
+  inline-size: 38px;
+  block-size: 52px;
+  object-fit: contain;
+}
+.starter-info { flex: 1 1 180px; }
+.starter-info h3 { margin-block: 2px; font-size: 16px; font-weight: 650; }
+.starter-info p { margin: 0; }
+.starter-info .book-shelf { color: var(--text-quiet); }
+.starter-book .discover-book-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  inline-size: auto;
+  padding: 0;
+  border: 0;
+}
+.starter-book .find-audio { background: var(--quiet-action); color: var(--selection-ink); }
+.starter-book .discover-book-actions a { color: var(--text-quiet); }

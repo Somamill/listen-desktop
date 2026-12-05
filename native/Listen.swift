@@ -34,20 +34,10 @@ final class ListenDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, W
         }
         createMenu()
         window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1180, height: 820), styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
-        window.title = L("listen."); window.titlebarAppearsTransparent = true; window.delegate = self; window.minSize = NSSize(width: 850, height: 640)
-        let material = NSVisualEffectView(frame: window.contentView!.bounds)
-        material.material = .underWindowBackground; material.blendingMode = .behindWindow; material.autoresizingMask = [.width, .height]
-        window.contentView!.addSubview(material)
+        window.title = L("listen."); window.backgroundColor = .windowBackgroundColor; window.delegate = self; window.minSize = NSSize(width: 850, height: 640)
         let configuration = WKWebViewConfiguration(); configuration.userContentController.add(self, name: "listen")
-        configuration.userContentController.addUserScript(WKUserScript(
-            source: reduceTransparencyScript, injectionTime: .atDocumentEnd, forMainFrameOnly: true
-        ))
-        NSWorkspace.shared.notificationCenter.addObserver(
-            self, selector: #selector(updateDisplayOptions(_:)),
-            name: NSWorkspace.accessibilityDisplayOptionsDidChangeNotification, object: nil
-        )
         web = WKWebView(frame: window.contentView!.bounds, configuration: configuration)
-        web.setValue(false, forKey: "drawsBackground"); web.autoresizingMask = [.width, .height]; web.uiDelegate = self; web.navigationDelegate = self
+        web.autoresizingMask = [.width, .height]; web.uiDelegate = self; web.navigationDelegate = self
         window.contentView!.addSubview(web); applyAppearance(); window.center(); window.makeKeyAndOrderFront(nil); NSApp.activate(ignoringOtherApps: true)
         startServer()
     }
@@ -122,16 +112,6 @@ final class ListenDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, W
         }.resume()
     }
     func notify(_ message: String) { web.callAsyncJavaScript("if(typeof notify==='function')notify(message);", arguments: ["message": message], in: nil, in: .page, completionHandler: nil) }
-    private var reduceTransparencyScript: String {
-        let reduced = NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency
-        return "document.documentElement.dataset.nativeReduceTransparency = '\(reduced)'"
-    }
-    @objc private func updateDisplayOptions(_ notification: Notification) {
-        DispatchQueue.main.async { [weak self] in
-            guard let self else { return }
-            self.web.evaluateJavaScript(self.reduceTransparencyScript, completionHandler: nil)
-        }
-    }
     func applyAppearance() {
         let theme = preferences()["theme"] as? String ?? "system"
         NSApp.appearance = theme == "dark" ? NSAppearance(named: .darkAqua) : theme == "light" ? NSAppearance(named: .aqua) : nil
@@ -300,10 +280,15 @@ JSON.stringify({url, page_title, html});
     }
     @objc func lockWindow() {
         guard lockOverlay == nil else { return }; grWindow?.orderOut(nil); web.isHidden = true
-        let overlay = NSVisualEffectView(frame: window.contentView!.bounds); overlay.material = .underWindowBackground; overlay.autoresizingMask = [.width, .height]
+        let overlay = NSBox(frame: window.contentView!.bounds)
+        overlay.boxType = .custom
+        overlay.borderType = .noBorder
+        overlay.fillColor = .windowBackgroundColor
+        overlay.contentViewMargins = .zero
+        overlay.autoresizingMask = [.width, .height]
         let group = NSView(frame: NSRect(x: (overlay.bounds.width - 400) / 2, y: (overlay.bounds.height - 260) / 2, width: 400, height: 260)); group.autoresizingMask = [.minXMargin, .maxXMargin, .minYMargin, .maxYMargin]
         let icon = NSImageView(frame: NSRect(x: 160, y: 175, width: 80, height: 80)); icon.image = NSImage(named: NSImage.applicationIconName); group.addSubview(icon)
-        let title = NSTextField(labelWithString: L("A little privacy for your shelf.")); title.font = .systemFont(ofSize: 23, weight: .medium); title.alignment = .center; title.maximumNumberOfLines = 2; title.frame = NSRect(x: 0, y: 110, width: 400, height: 58); group.addSubview(title)
+        let title = NSTextField(labelWithString: L("Window locked")); title.font = .systemFont(ofSize: 23, weight: .medium); title.alignment = .center; title.maximumNumberOfLines = 2; title.frame = NSRect(x: 0, y: 110, width: 400, height: 58); group.addSubview(title)
         let subtitle = NSTextField(labelWithString: L("Use Touch ID or your Mac password to return.")); subtitle.textColor = .secondaryLabelColor; subtitle.alignment = .center; subtitle.maximumNumberOfLines = 2; subtitle.frame = NSRect(x: 0, y: 65, width: 400, height: 42); group.addSubview(subtitle)
         let button = NSButton(title: L("Unlock listen."), target: self, action: #selector(unlockWindow)); button.bezelStyle = .rounded; button.frame = NSRect(x: 115, y: 25, width: 170, height: 38); group.addSubview(button)
         overlay.addSubview(group); window.contentView!.addSubview(overlay); lockOverlay = overlay
