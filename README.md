@@ -72,6 +72,14 @@ GitHub Actions remain disabled. Build, test and signing automation is local; no 
 
 Build with `--embedded-engine` to include [libtorrent](https://www.libtorrent.org/). This optional macOS 15+ build runs torrents without another client. Select the built-in engine in Settings and configure your SOCKS5 endpoint. See [standalone engine setup and limits](docs/DEVELOPMENT.md#standalone-torrent-engine).
 
+## Development roadmap
+
+The independent Mac catalogue has transfer monitoring, localized menus and a signed direct-download build. The [release record](docs/RELEASE_READINESS.md) distinguishes fixture results, live-client checks and notarization evidence by candidate.
+
+- **Recover a transfer.** With an authorized test file and an isolated client profile, interrupt a transfer, restart the app, reconnect and complete it. Check that exactly one completed item appears and the app explains an unavailable client. Repeat separately for each supported client.
+- **Reduce idle work.** Measure polling while idle, during a new job and after a client error. Compare wakeups and time to show the job before changing backoff. [Transfer-monitor regressions](tests/test_transfer_monitor.py)
+- **Protect the upgrade path.** Use a disposable profile to install the next signed candidate over a previous version. Check catalogue settings, pending transfers, menu language and the existing system handler. Reconcile the release record against that specific build.
+
 ## Contact
 
 Questions, ideas, or spotted a bug? [Email Max](mailto:max@miller-max.com). Feedback is always welcome.
