@@ -4,6 +4,7 @@ from pathlib import Path
 from . import settings,clients
 AUDIO={'.mp3','.m4b','.m4a','.aac','.flac','.ogg','.opus','.wav','.aiff','.alac','.wma'}
 TRANSFER_LOCK=threading.Lock()
+MULTIPLE_DOWNLOADS = 'This folder contains multiple managed torrents. Send them individually from Downloads.'
 
 def has_audio(path):
     if path.is_file():return path.suffix.casefold() in AUDIO
@@ -49,8 +50,16 @@ def items(config=None):
     for child in sorted(root.iterdir(),key=lambda p:p.name.casefold()):
         if child.name.startswith('.') or child.is_symlink() or not has_audio(child):continue
         linked = enclosing + by_child.get(child.name, [])
-        ready=not error and all(t['progress']>=1 for t in linked)
-        result.append({'name':child.name,'relative':child.name,'ready':ready,'linked':bool(linked),'status':('Client unavailable — transfer disabled' if error else 'Still downloading' if not ready else 'Completed in your client' if linked else 'Local item — confirm it is complete'),'torrent_id':linked[0]['id'] if len(linked)==1 else None})
+        ready = not error and len(linked) <= 1 and all(row['progress'] >= 1 for row in linked)
+        if error:
+            status = 'Client unavailable — transfer disabled'
+        elif len(linked) > 1:
+            status = MULTIPLE_DOWNLOADS
+        elif not ready:
+            status = 'Still downloading'
+        else:
+            status = 'Completed in your client' if linked else 'Local item — confirm it is complete'
+        result.append({'name':child.name,'relative':child.name,'ready':ready,'linked':bool(linked),'status':status,'torrent_id':linked[0]['id'] if len(linked)==1 else None})
         if len(result)>=200:break
     return result,error
 
@@ -69,7 +78,7 @@ def transfer(relative,config=None):
     rows=clients.torrents(cfg)
     linked=associations(source,torrent_paths(rows))
     if any(row['progress']<1 for row in linked):raise clients.ClientError('This item is still downloading. Wait for completion.')
-    if len(linked)>1:raise clients.ClientError('This folder contains multiple managed torrents. Send them individually from Downloads.')
+    if len(linked)>1:raise clients.ClientError(MULTIPLE_DOWNLOADS)
     if linked:return clients.move_completed(linked[0]['id'],cfg)
     # No connected torrent references this item. Use a normal filesystem move.
     try:shutil.move(str(source),str(target))

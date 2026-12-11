@@ -244,3 +244,24 @@ def test_scan_reuses_client_paths_and_preserves_nested_matches(tmp_path, monkeyp
     rows.append({'content_path': str(tmp_path.parent), 'progress': 0.75, 'id': 'parent'})
     items, _ = library.items({'downloads_folder': str(tmp_path)})
     assert [(item['torrent_id'], item['ready']) for item in items] == [(None, False), ('parent', False)]
+
+
+def test_scan_disables_transfer_for_two_completed_managed_downloads(tmp_path, monkeypatch):
+    from listen_app import library
+
+    book = tmp_path / 'Collected stories'
+    book.mkdir()
+    rows = []
+    for number in (1, 2):
+        track = book / f'Volume {number}.m4b'
+        track.touch()
+        rows.append({'content_path': str(track), 'progress': 1, 'id': str(number)})
+    monkeypatch.setattr(library.clients, 'torrents', lambda cfg: rows)
+    monkeypatch.setattr(library.clients, 'is_local', lambda cfg: True)
+
+    items, error = library.items({'downloads_folder': str(tmp_path)})
+    assert error is None
+    assert len(items) == 1
+    assert items[0]['linked'] and not items[0]['ready']
+    assert items[0]['torrent_id'] is None
+    assert 'individually from Downloads' in items[0]['status']
