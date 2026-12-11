@@ -1,4 +1,5 @@
-/* Open Groove: solid porcelain and navy-slate surfaces with cobalt controls. */
+/* Hallmark · shape: app screen · redesign: polish · genre: media library · theme: Open Groove */
+/* Keep the library actions visible within narrow windows. */
 :root {
   --canvas: #f0ece3;
   --panel: #fffcf6;
@@ -150,6 +151,7 @@ html[data-mode] .theme-switch {
 html[data-mode] .panel,
 html[data-mode] dialog {
   background: var(--panel);
+  color: var(--text-strong);
   border: 1px solid var(--hairline);
   border-radius: var(--panel-radius);
 }
@@ -243,7 +245,8 @@ html[data-mode] .search-form:focus-within { outline: 2px solid var(--focus); out
 .search-form :focus-visible { outline-offset: 0; }
 
 @media (max-width: 960px) {
-  :root { --sidebar-width: 176px; }
+  :root { --sidebar-width: 192px; }
+  html[data-mode] .sidebar nav a { gap: 8px; padding-inline: 8px; }
   html[data-mode] main { padding-inline: var(--space-6); }
 }
 
@@ -311,7 +314,7 @@ html[data-mode] .goodreads-sync-bar {
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-  padding-block: 14px;
+  padding-block: var(--space-4);
   border-block-end: 1px solid var(--hairline);
 }
 .starter-cover {
@@ -334,3 +337,6 @@ html[data-mode] .goodreads-sync-bar {
 }
 .starter-book .find-audio { background: var(--quiet-action); color: var(--selection-ink); }
 .starter-book .discover-book-actions a { color: var(--text-quiet); }
+
+#library-rows .download-detail { min-inline-size: 0; overflow-wrap: anywhere; }
+#library-scan-status:empty { display: none; }

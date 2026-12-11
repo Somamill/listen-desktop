@@ -255,6 +255,53 @@ class ListenTests(unittest.TestCase):
         soup=BeautifulSoup(f'<div class="post"><div class="postInfo">Category: History Language: English Keywords: Test</div><table><tr><td>Info Hash</td><td>{info}</td></tr></table></div>','html.parser')
         with patch.object(catalog,'fetch',return_value=soup):
             link=catalog.magnet('https://audiobookbay.lu/test',self.cfg);self.assertIn(info,link);self.assertNotIn('&tr=',link)
+    def test_library_refresh_and_transfer_invalidate_cached_items(self):
+        import time
+        from listen_app import library
+
+        def latest():
+            for _ in range(100):
+                result = self.get('/api/library').json
+                if not result['scanning']:
+                    return result['items']
+                time.sleep(0.01)
+            self.fail('Library scan did not complete')
+
+        fresh = [{'relative': 'New.m4b', 'name': 'New.m4b'}]
+        with patch.object(library, 'items', side_effect=[([], None), (fresh, None), ([], None)]) as scan:
+            self.assertEqual(latest(), [])
+            self.assertEqual(latest(), [])
+            self.assertEqual(scan.call_count, 1)
+            self.assertTrue(self.get('/api/library?refresh=1').json['scanning'])
+            self.assertEqual(latest(), fresh)
+            with patch.object(library, 'transfer', return_value={'moved': True}):
+                self.assertEqual(self.post('/library/transfer', {'relative': 'New.m4b'}).status_code, 200)
+            self.assertEqual(latest(), [])
+            self.assertEqual(scan.call_count, 3)
+
+    def test_transfer_during_scan_discards_old_snapshot(self):
+        import threading
+        from listen_app import library
+
+        reading, release, rescanned = threading.Event(), threading.Event(), threading.Event()
+        def items():
+            if reading.is_set():
+                rescanned.set()
+                return [], None
+            reading.set()
+            release.wait(3)
+            return [{'relative': 'Moved.m4b'}], None
+
+        with patch.object(library, 'items', side_effect=items), patch.object(library, 'transfer', return_value={'moved': True}):
+            self.assertTrue(self.get('/api/library').json['scanning'])
+            try:
+                self.assertTrue(reading.wait(3))
+                self.assertEqual(self.post('/library/transfer', {'relative': 'Moved.m4b'}).status_code, 200)
+            finally:
+                release.set()
+            self.assertTrue(rescanned.wait(3))
+            self.assertEqual(self.get('/api/library').json['items'], [])
+
     def test_explicit_library_move_preserves_managed_torrents(self):
         cfg=copy.deepcopy(self.cfg)
         target=Path(TEMP.name)/'manual-library';target.mkdir(exist_ok=True);cfg['completed_folder']=str(target)
