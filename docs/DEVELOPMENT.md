@@ -25,3 +25,7 @@ The existing updater matches stable GitHub assets to the installed architecture 
 The service owns one transfer worker. It waits indefinitely with no jobs, rechecks immediately after enrolment, and applies bounded backoff when the provider is moving a torrent or the job needs attention. The authenticated loopback endpoint `GET /api/transfers/status` reports a fixed state code, pending count, next retry (Unix seconds), and an English action when applicable. It omits raw provider errors, paths, credentials and torrent identifiers. See [transfer monitor verification](verification/transfer-monitor.md).
 
 On arm64, create a clean Python 3.13 environment and sync `requirements-macos-arm64.lock` before running `scripts/build_macos.py --dmg`. This lock is for packaging. Install pytest separately in a test environment. The bundle includes ten catalogs and corresponding native resources (ar, de, en, es, fr, id, ja, pt, ru, zh). Runtime provider content and developer diagnostics are outside that translation coverage.
+
+## Local library scan
+
+The downloads list resolves each client content path once per refresh, then checks local audio items against that snapshot. A move takes a fresh client snapshot to check current progress before touching files.

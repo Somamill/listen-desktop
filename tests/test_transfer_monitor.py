@@ -216,3 +216,31 @@ def test_malformed_job_does_not_block_another_verified_move(transfer):
     assert transfers.pending() == {'damaged': None}
     assert (target / 'chapter.m4b').read_bytes() == b'recording'
     rpc.torrents_delete.assert_called_once_with(torrent_hashes='one', delete_files=False)
+
+def test_scan_reuses_client_paths_and_preserves_nested_matches(tmp_path, monkeypatch):
+    from listen_app import library
+    folder = tmp_path / 'Book A'
+    folder.mkdir()
+    track = folder / 'track.m4b'
+    track.touch()
+    (tmp_path / 'Book B.mp3').touch()
+    rows = [{'content_path': str(track), 'progress': 0.5, 'id': 'active'},
+            {'content_path': '', 'progress': 0, 'id': 'unknown'}]
+    monkeypatch.setattr(library.clients, 'torrents', lambda cfg: rows)
+    monkeypatch.setattr(library.clients, 'is_local', lambda cfg: True)
+    resolves = []
+    resolve = Path.resolve
+
+    def counted_resolve(path, *args, **kwargs):
+        resolves.append(path)
+        return resolve(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, 'resolve', counted_resolve)
+    items, error = library.items({'downloads_folder': str(tmp_path)})
+    assert error is None
+    assert [(item['linked'], item['ready']) for item in items] == [(True, False), (False, True)]
+    assert resolves.count(track) == 1
+
+    rows.append({'content_path': str(tmp_path.parent), 'progress': 0.75, 'id': 'parent'})
+    items, _ = library.items({'downloads_folder': str(tmp_path)})
+    assert [(item['torrent_id'], item['ready']) for item in items] == [(None, False), ('parent', False)]
