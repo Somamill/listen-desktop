@@ -127,32 +127,47 @@ def create_app():
 
     library_scan={'items':[],'error':None,'scanning':False,'updated':0}
     scan_lock=threading.Lock()
+    scan_revision = 0
+
+    def scan_library():
+        from . import library
+        while True:
+            with scan_lock:
+                revision = scan_revision
+            try:
+                rows, error = library.items()
+            except Exception:
+                rows, error = [], 'The downloads folder could not be read. Check its access in Settings.'
+            with scan_lock:
+                if revision == scan_revision:
+                    library_scan.update(items=rows, error=error, scanning=False, updated=time.time())
+                    return
+
     @app.get('/library')
     def library_page():
-        return render_template('library.html',items=[],error=None)
+        return render_template('library.html')
 
     @app.get('/api/library')
     def local_library():
         with scan_lock:
-            force = request.args.get('refresh') == '1'
-            if not library_scan['scanning'] and (force or time.time()-library_scan['updated']>15):
-                library_scan['scanning']=True
-                def scan():
-                    from . import library
-                    try:rows,error=library.items()
-                    except Exception:rows,error=[],'The downloads folder could not be read. Check its access in Settings.'
-                    with scan_lock:library_scan.update(items=rows,error=error,scanning=False,updated=time.time())
-                threading.Thread(target=scan,daemon=True).start()
+            refresh = request.args.get('refresh') == '1'
+            if not library_scan['scanning'] and (refresh or time.time() - library_scan['updated'] > 15):
+                library_scan['scanning'] = True
+                threading.Thread(target=scan_library, daemon=True).start()
             return jsonify(library_scan)
 
     @app.post('/library/transfer')
     def transfer_library():
+        nonlocal scan_revision
         from . import library
         data=request.get_json(silent=True) or {}
         if not library.TRANSFER_LOCK.acquire(blocking=False):return jsonify(error='Another library transfer is running. Please wait.'),409
         try:
             if data.get('torrent_id') is not None:result=clients.move_completed(data['torrent_id'])
             else:result=library.transfer(data.get('relative'))
+            with scan_lock:
+                scan_revision += 1
+                library_scan['updated'] = 0
             return jsonify(result)
         except clients.ClientError as exc:return jsonify(error=str(exc)),400
         finally:library.TRANSFER_LOCK.release()
