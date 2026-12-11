@@ -29,3 +29,7 @@ On arm64, create a clean Python 3.13 environment and sync `requirements-macos-ar
 ## Local library scan
 
 The downloads list resolves each client content path once per refresh, then checks local audio items against that snapshot. A move takes a fresh client snapshot to check current progress before touching files.
+
+The library refreshes in place. It announces scan progress and shows the empty-folder state only after a successful scan returns no items. A failed scan shows its diagnostic. Refresh remains available throughout the scan, and assistive technology can read the list’s busy state until results or an error arrive.
+
+The Hallmark rendered audit covered Local library, Downloads, and Settings with isolated data in Chromium. It identified a two-line navigation label at 768 px. After widening the compact sidebar, the rendered route checks passed. Separate browser checks exercised loading, success, failure and explicit refresh at 390, 768 and 1280 px. These checks cover the web content in the desktop shell.

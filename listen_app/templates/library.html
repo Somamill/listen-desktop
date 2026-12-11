@@ -11,7 +11,7 @@
   <a href="/settings">{{ _("Change ↗") }}</a>
 </div>
 <p id="library-scan-status" role="status">{{ _("Checking local books…") }}</p>
-<section id="local-library-list" class="download-list panel" data-has-destination="{{ 'yes' if config.completed_folder else 'no' }}" hidden>
+<section id="local-library-list" aria-busy="true" class="download-list panel" data-has-destination="{{ 'yes' if config.completed_folder else 'no' }}" hidden>
   <div id="library-rows"></div>
   <div id="empty-library" class="empty-download" hidden>
     <h2>{{ _("No audiobooks in this folder") }}</h2>

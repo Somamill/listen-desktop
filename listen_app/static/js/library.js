@@ -46,6 +46,8 @@
     refreshRequested ||= force;
     if (fetching) return;
     fetching = true;
+    list.setAttribute('aria-busy', 'true');
+    if (force) status.textContent = L('Checking local books…');
     const url = refreshRequested ? '/api/library?refresh=1' : '/api/library';
     refreshRequested = false;
     try {
@@ -60,8 +62,12 @@
         pollDelay = 150;
         status.textContent = data.error || '';
         showItems(data.items, data.error);
+        list.setAttribute('aria-busy', 'false');
       }
     } catch {
+      empty.hidden = true;
+      list.hidden = articles.size === 0;
+      list.setAttribute('aria-busy', 'false');
       status.textContent = L('Could not read the local library. Please refresh.');
     } finally {
       fetching = false;
