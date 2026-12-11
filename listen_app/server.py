@@ -134,7 +134,8 @@ def create_app():
     @app.get('/api/library')
     def local_library():
         with scan_lock:
-            if not library_scan['scanning'] and time.time()-library_scan['updated']>15:
+            force = request.args.get('refresh') == '1'
+            if not library_scan['scanning'] and (force or time.time()-library_scan['updated']>15):
                 library_scan['scanning']=True
                 def scan():
                     from . import library

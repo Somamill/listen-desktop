@@ -305,6 +305,27 @@ class ListenTests(unittest.TestCase):
             self.assertTrue(item.exists())
             with self.assertRaises(clients.ClientError):library.transfer('../outside.m4b',cfg)
         item.unlink();(cloud/item.name).unlink()
+    def test_explicit_library_refresh_rechecks_a_recent_snapshot(self):
+        import time
+        from listen_app import library
+
+        def wait_for_scan():
+            deadline = time.monotonic() + 2
+            while time.monotonic() < deadline:
+                snapshot = self.get('/api/library').get_json()
+                if not snapshot['scanning']:
+                    return snapshot['items']
+                time.sleep(.01)
+            self.fail('Library scan did not finish')
+
+        with patch.object(library, 'items', side_effect=[([], None), ([{'name': 'Book'}], None)]) as scan:
+            self.assertEqual(wait_for_scan(), [])
+            self.assertEqual(self.get('/api/library').get_json()['items'], [])
+            self.assertEqual(scan.call_count, 1)
+            self.get('/api/library?refresh=1')
+            self.assertEqual(wait_for_scan(), [{'name': 'Book'}])
+            self.assertEqual(scan.call_count, 2)
+
     def test_downloads_never_auto_send_to_library(self):
         with self.assertRaises(clients.ClientError):clients.add('magnet:?xt=urn:btih:'+'a'*40,'Book','completed',self.cfg)
     @patch('listen_app.updates.flavor',return_value='standard')

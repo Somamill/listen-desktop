@@ -95,6 +95,10 @@ html[data-mode] main {
   max-width: 1512px;
 }
 
+#local-library-list[hidden], #library-scan-status:empty { display: none; }
+#library-scan-status { color: var(--text-quiet); }
+#local-library-list .download-detail { min-inline-size: 0; overflow-wrap: anywhere; }
+
 .sidebar .brand { gap: 12px; margin-block-end: var(--space-8); }
 .sidebar .brand img { inline-size: 40px; block-size: 40px; border-radius: 12px; box-shadow: none; }
 .sidebar .wordmark { color: var(--text-strong); font: 680 27px/1 var(--control-face); letter-spacing: -.04em; }
@@ -243,7 +247,7 @@ html[data-mode] .search-form:focus-within { outline: 2px solid var(--focus); out
 .search-form :focus-visible { outline-offset: 0; }
 
 @media (max-width: 960px) {
-  :root { --sidebar-width: 176px; }
+  :root { --sidebar-width: 196px; }
   html[data-mode] main { padding-inline: var(--space-6); }
 }
 
