@@ -19,14 +19,13 @@ def has_audio(path):
             if count>=1500:return False
     return False
 
-def associations(path,rows):
-    source=path.resolve();matched=[]
-    for row in rows:
-        content=row.get('content_path')
-        if not content:continue
-        target=Path(content).resolve()
-        if target==source or source in target.parents or target in source.parents:matched.append(row)
-    return matched
+def torrent_paths(rows):
+    return [(Path(row['content_path']).resolve(), row) for row in rows if row.get('content_path')]
+
+def associations(path, targets):
+    source = path.resolve()
+    return [row for target, row in targets
+            if target == source or source in target.parents or target in source.parents]
 
 def items(config=None):
     cfg=config or settings.load()
@@ -35,10 +34,21 @@ def items(config=None):
     if not root.is_dir():return [],None
     try:rows=clients.torrents(cfg);error=None
     except clients.ClientError as exc:rows=[];error=str(exc)
+    # Each listed item is a direct, non-symlink child. Index descendants by
+    # that first component; a torrent enclosing the entire folder matches all.
+    resolved_root = root.resolve()
+    enclosing = []
+    by_child = {}
+    for target, row in torrent_paths(rows):
+        if target == resolved_root or target in resolved_root.parents:
+            enclosing.append(row)
+        elif target.is_relative_to(resolved_root):
+            child_name = target.relative_to(resolved_root).parts[0]
+            by_child.setdefault(child_name, []).append(row)
     result=[]
     for child in sorted(root.iterdir(),key=lambda p:p.name.casefold()):
         if child.name.startswith('.') or child.is_symlink() or not has_audio(child):continue
-        linked=associations(child,rows)
+        linked = enclosing + by_child.get(child.name, [])
         ready=not error and all(t['progress']>=1 for t in linked)
         result.append({'name':child.name,'relative':child.name,'ready':ready,'linked':bool(linked),'status':('Client unavailable — transfer disabled' if error else 'Still downloading' if not ready else 'Completed in your client' if linked else 'Local item — confirm it is complete'),'torrent_id':linked[0]['id'] if len(linked)==1 else None})
         if len(result)>=200:break
@@ -57,7 +67,7 @@ def transfer(relative,config=None):
     if target.exists() or target.is_symlink():raise clients.ClientError('An item with this name already exists in your library. Nothing was overwritten.')
     if source==destination_root or source in destination_root.parents:raise clients.ClientError('Choose a library folder outside this download.')
     rows=clients.torrents(cfg)
-    linked=associations(source,rows)
+    linked=associations(source,torrent_paths(rows))
     if any(row['progress']<1 for row in linked):raise clients.ClientError('This item is still downloading. Wait for completion.')
     if len(linked)>1:raise clients.ClientError('This folder contains multiple managed torrents. Send them individually from Downloads.')
     if linked:return clients.move_completed(linked[0]['id'],cfg)
