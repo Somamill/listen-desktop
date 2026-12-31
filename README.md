@@ -41,6 +41,7 @@ Open the locally built app, choose a torrent client in Settings, and select a li
 ## What it does
 
 - Search catalog editions, filter audiobook languages/categories and rank matching editions by format and metadata.
+- The Discover glance shows how many imported books you have manually marked as listening. One click shows those books across Goodreads shelves, with quick links to the local library and Downloads. It is an in-app widget, not a system widget or playback session, and performs no new background requests.
 - Bring Goodreads shelves via its independent in-app website session, CSV, Safari or a browser handoff. Goodreads availability and authentication are controlled by Goodreads; this is not a two-way API sync.
 - Send chosen downloads to qBittorrent, Transmission, Deluge Web or the default magnet app. No download starts merely from importing a reading list.
 - Show live client progress and available peer/seed health. Unknown or unavailable health stays explicit.

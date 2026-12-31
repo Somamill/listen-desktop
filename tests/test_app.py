@@ -88,6 +88,43 @@ class ListenTests(unittest.TestCase):
         self.assertEqual(self.post('/goodreads/window',{'url':'https://www.goodreads.com/user/sign_in','html':html}).status_code,400)
         self.assertEqual(self.post('/goodreads/window',{'url':'https://www.goodreads.com/','html':header,'user_id':'456'}).status_code,409)
 
+    def test_listening_glance_empty_and_local_only(self):
+        response=self.get('/discover')
+        self.assertEqual(response.status_code,200)
+        soup=BeautifulSoup(response.data,'html.parser')
+        glance=soup.select_one('.discovery-glance')
+        self.assertEqual(glance.select_one('#glance-count').text,'0')
+        self.assertTrue(glance.select_one('#glance-listening').has_attr('disabled'))
+        self.assertFalse(glance.select_one('#glance-listening').has_attr('aria-controls'))
+        self.assertEqual([a['href'] for a in glance.select('a')],['/library','/status'])
+        self.assertIsNone(soup.select_one('#reading-list'))
+        self.assertEqual(self.app.test_client().get('/discover',base_url=self.base).status_code,401)
+
+    def test_listening_glance_uses_existing_markers_across_shelves(self):
+        from listen_app.discovery import STORE
+        from listen_app.goodreads_sync import TRACKING,book_key,save
+        fixture=json.loads((Path(__file__).parent/'fixtures/discovery_glance.json').read_text())
+        entries=[dict(row, color='moss',goodreads='https://example.invalid/') for row in fixture['books']]
+        save(STORE,entries)
+        save(TRACKING,{book_key(row):{'state':row['state']} for row in entries})
+        with patch.object(clients,'torrents',return_value=[]) as torrents, patch.object(catalog,'search') as search, patch.object(clients,'add') as add:
+            page=self.get('/discover')
+            self.assertEqual(page.status_code,200)
+            soup=BeautifulSoup(page.data,'html.parser')
+            self.assertEqual(soup.select_one('#glance-count').text,'2')
+            self.assertFalse(soup.select_one('#glance-listening').has_attr('disabled'))
+            self.assertEqual(soup.select_one('#listening-tab-count').text,'2')
+            self.assertEqual(len(soup.select('[data-listening-state="listening"]')),2)
+            self.assertEqual({x.find_parent(attrs={'data-reading-shelf':True})['data-reading-shelf'] for x in soup.select('[data-listening-state="listening"]')},{'to-read','currently-reading'})
+            self.assertEqual(len(soup.select('[data-listening-state]')),3)
+            search.assert_not_called();add.assert_not_called();torrents.assert_called_once()
+            first=soup.select_one('[data-listening-state="listening"] select')
+            self.assertEqual(self.post('/reading/track',{'key':first['data-key'],'value':'finished'}).status_code,200)
+            after=BeautifulSoup(self.get('/discover').data,'html.parser')
+            self.assertEqual(after.select_one('#glance-count').text,'1')
+            self.assertEqual(len(after.select('[data-listening-state="listening"]')),1)
+            search.assert_not_called();add.assert_not_called()
+
     def test_goodreads_read_books_are_separated_from_up_next(self):
         from listen_app.discovery import reading_groups
         books=[{'title':'Finished','shelf':'read'},{'title':'Next','shelf':'to read'},{'title':'Now','shelf':'currently-reading, fiction'},{'title':'Stopped','shelf':'did-not-finish'}]

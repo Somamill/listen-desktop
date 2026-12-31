@@ -33,3 +33,18 @@ The downloads list resolves each client content path once per refresh, then chec
 The library refreshes in place. It announces scan progress and shows the empty-folder state only after a successful scan returns no items. A failed scan shows its diagnostic. Refresh remains available throughout the scan, and assistive technology can read the list’s busy state until results or an error arrive.
 
 The Hallmark rendered audit covered Local library, Downloads, and Settings with isolated data in Chromium. It identified a two-line navigation label at 768 px. After widening the compact sidebar, the rendered route checks passed. Separate browser checks exercised loading, success, failure and explicit refresh at 390, 768 and 1280 px. These checks cover the web content in the desktop shell.
+
+
+## Discover listening glance (in-app widget)
+
+This widget shows the count of locally tracked listening markers in the current imported shelf, not actual audio playback or an OS widget. The keyboard-accessible action filters existing shelf cards in place; updating a marker refreshes the count only after the existing local POST succeeds. A failed save restores the previous selection. Local library and Downloads are normal page links. The glance starts no extra provider search, download, client action or periodic request.
+
+The fixture in `tests/fixtures/discovery_glance.json` is shared by Flask tests and an optional real browser regression. Run with an existing authorized Chromium binary and Playwright Core installation (do not add these to production app dependencies):
+
+```sh
+PLAYWRIGHT_MODULE=/path/to/playwright-core/index.mjs \
+CHROMIUM_EXECUTABLE=/path/to/chromium \
+PYTHON=.venv/bin/python node tests/browser_discovery_glance.mjs
+```
+
+The test uses a temporary local service, fake clients, blocks remote requests and checks filtering across shelves, persisted changes, failed-save rollback, empty state, focus, and compact Arabic RTL/dark rendering. It is web-content evidence only. The direct-distribution macOS AppKit/WebKit shell has no WidgetKit host; no Windows or Linux OS widget target exists here. Native Mac release and WebKit verification remain separate.

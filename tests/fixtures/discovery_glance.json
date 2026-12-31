@@ -1,0 +1,22 @@
+{
+  "books": [
+    {
+      "title": "Fixture Alpha",
+      "author": "Synthetic Author",
+      "shelf": "to-read",
+      "state": "listening"
+    },
+    {
+      "title": "Fixture Beta",
+      "author": "Synthetic Author",
+      "shelf": "currently-reading",
+      "state": "listening"
+    },
+    {
+      "title": "Fixture Gamma",
+      "author": "Synthetic Author",
+      "shelf": "read",
+      "state": "finished"
+    }
+  ]
+}
