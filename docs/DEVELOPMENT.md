@@ -33,3 +33,16 @@ The downloads list resolves each client content path once per refresh, then chec
 The library refreshes in place. It announces scan progress and shows the empty-folder state only after a successful scan returns no items. A failed scan shows its diagnostic. Refresh remains available throughout the scan, and assistive technology can read the list’s busy state until results or an error arrive.
 
 The Hallmark rendered audit covered Local library, Downloads, and Settings with isolated data in Chromium. It identified a two-line navigation label at 768 px. After widening the compact sidebar, the rendered route checks passed. Separate browser checks exercised loading, success, failure and explicit refresh at 390, 768 and 1280 px. These checks cover the web content in the desktop shell.
+
+## Discover shelf performance
+
+The possible-download status on Discover uses a request-local index of the current client snapshot's name tokens. Each candidate name is tokenized at most once; a book's tokens are intersected starting with its rarest token. The earliest matching row wins as before. Single-token titles still receive no inferred match, badges still say “Possible,” and an unavailable client produces no match. No persistent provider cache, new network request, or download is introduced.
+
+Reproduce the isolated backend measurement with `.venv/bin/python scripts/benchmark_discovery.py --rounds 5` (synthetic data and mocked client, no torrent downloads). On 31 December 2026, Linux CPython 3.12.16, using 500 books and 1,000 provider rows, medians after one warm-up were:
+
+| Path | Baseline `8a89c7b70160617f99886f056dfdd48b2aa81357` | Candidate |
+| --- | ---: | ---: |
+| `library_tracking` | 802.145 ms | 32.960 ms |
+| Authenticated `GET /discover` (Flask render) | 786.710 ms | 158.350 ms |
+
+The separate matching and route timings are independent samples. Both produce 250 possible matches. These numbers measure local matching and backend rendering, not live client/network delay, native WebKit rendering or macOS power consumption. The route regression guards one parse per provider name, first-match order, duplicate tokens, single-token exclusion, fresh snapshots and unavailable-client behavior without a flaky wall-clock threshold.

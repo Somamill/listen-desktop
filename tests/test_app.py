@@ -96,6 +96,53 @@ class ListenTests(unittest.TestCase):
         self.assertEqual([b['title'] for b in next(g for g in groups if g['key']=='read')['books']],['Finished'])
         self.assertEqual(next(g for g in groups if g['key']=='currently-reading')['books'][0]['title'],'Now')
 
+    def test_discover_possible_matches_index_provider_names_once(self):
+        from listen_app import discovery,goodreads_sync
+        import re
+        books=[dict(title=title,author='Fixture Writer',shelf='to-read',color='moss')
+               for title in ['Alpha Beta','Beta Alpha','Alpha Alpha','Gamma Delta','Solo','東京 京都']]
+        rows=[{'name':'Provider - ALPHA/BETA audio','progress':0.4},
+              {'name':'Provider alpha beta audio','progress':1},
+              {'name':'Provider Gamma Solo audio','progress':1}]
+        settings.atomic_json(discovery.STORE,books)
+        with patch.object(clients,'torrents',return_value=rows) as provider, \
+             patch.object(goodreads_sync.re,'findall',wraps=re.findall) as tokenization:
+            response=self.get('/discover',dict(self.headers,**{'Accept-Language':'en'}))
+        self.assertEqual(response.status_code,200)
+        soup=BeautifulSoup(response.get_data(as_text=True),'html.parser')
+        matches={card.select_one('.discover-book-info h3').get_text(strip=True):
+                 card.select_one('.audio-match').get_text(strip=True)
+                 if card.select_one('.audio-match') else ''
+                 for card in soup.select('.discovery-book')}
+        self.assertEqual(matches,{
+            'Alpha Beta':'Possible download match · 40%',
+            'Beta Alpha':'Possible download match · 40%',
+            'Alpha Alpha':'Possible download match · 40%',
+            'Gamma Delta':'','Solo':'','東京 京都':''})
+        provider.assert_called_once_with()
+        parsed=[call.args[1] for call in tokenization.call_args_list
+                if len(call.args)==2 and call.args[0]==r'[a-z0-9]+'
+                and call.args[1].startswith('provider')]
+        self.assertEqual(len(parsed),len(rows))
+        self.assertEqual(set(parsed),{row['name'].casefold() for row in rows})
+
+    def test_discover_possible_matches_follow_each_snapshot(self):
+        from listen_app import discovery
+        settings.atomic_json(discovery.STORE,[{'title':'Sample Book','author':'Fixture','shelf':'to-read'}])
+        with patch.object(clients,'torrents',side_effect=[
+            [{'name':'Sample Book audio','progress':1}],
+            [{'name':'Sample Book audio','progress':0.25}],
+            clients.ClientError('Unavailable')]) as provider:
+            pages=[self.get('/discover',dict(self.headers,**{'Accept-Language':'en'}))
+                   for _ in range(3)]
+        self.assertEqual([page.status_code for page in pages],[200,200,200])
+        def status(page):
+            badge=BeautifulSoup(page.get_data(as_text=True),'html.parser').select_one('.discovery-book .audio-match')
+            return badge.get_text(strip=True) if badge else ''
+        self.assertEqual([status(page) for page in pages],[
+            'Possible match · Ready to listen','Possible download match · 25%',''])
+        self.assertEqual(provider.call_count,3)
+
     def test_cover_url_restrictions_and_metadata(self):
         from listen_app.covers import safe_url,mime
         for url in ['http://i.gr-assets.com/x','https://i.gr-assets.com.evil.example/x','https://127.0.0.1/x','https://user@i.gr-assets.com/x','https://i.gr-assets.com:444/x']:

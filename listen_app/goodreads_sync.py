@@ -48,16 +48,26 @@ def library_tracking(books):
         from . import clients
         torrents=clients.torrents()
     except clients.ClientError:pass
+    # One local index per provider snapshot, built only for eligible titles.
+    # Row numbers preserve the first matching result in provider order.
+    token_rows=None
     for book in books:
         key=book_key(book);legacy=re.sub(r'[^a-z0-9]+',' ',(book.get('title','')+' '+book.get('author','')).casefold()).strip()[:500]
         book['track_key']=key;book['listening_state']=values.get(key,values.get(legacy,{})).get('state','want-to-listen');book['audio_status']=''
         title_tokens=re.findall(r'[a-z0-9]+',book['title'].casefold())
         if len(title_tokens)<2:continue
-        for t in torrents:
-            name_tokens=set(re.findall(r'[a-z0-9]+',t.get('name','').casefold()))
-            if len(title_tokens)>=2 and set(title_tokens).issubset(name_tokens):
-                pct=round(t.get('progress',0)*100)
-                from .i18n import translate
-                book['audio_status']=(translate('Possible match · Ready to listen') if pct>=100 else translate('Possible download match · {percent}%').format(percent=pct))
-                break
+        if token_rows is None:
+            token_rows={}
+            for index,t in enumerate(torrents):
+                for token in set(re.findall(r'[a-z0-9]+',t.get('name','').casefold())):
+                    token_rows.setdefault(token,set()).add(index)
+        # Start with the rarest token to bound the intermediate candidate set.
+        postings=sorted((token_rows.get(token,()) for token in set(title_tokens)),key=len)
+        if not postings[0]:continue
+        matches=postings[0].intersection(*postings[1:])
+        if matches:
+            t=torrents[min(matches)]
+            pct=round(t.get('progress',0)*100)
+            from .i18n import translate
+            book['audio_status']=(translate('Possible match · Ready to listen') if pct>=100 else translate('Possible download match · {percent}%').format(percent=pct))
     return books
