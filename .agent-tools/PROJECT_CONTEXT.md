@@ -16,6 +16,8 @@ Shared technical tooling is referenced at Somamill/mac-development-tools commit 
 
 2026-11-20 live acceptance: isolated installed Transmission4.1.4 real add/status/remove passes through listen's adapter/RPC with official Ubuntu metadata, stopped/no payload, required temporary auth, loopback listeners and process-level deny-external-egress sandbox. Temporary daemon/profile/credentials cleaned. qB5.2.3 remains unstarted because production watchdog targets process name/fixedAPIport regardless of profile; PIA/download/leak validation remains unverified. Evidence docs/verification/client-acceptance-2026-11-20.json. No production settings/data, Keychain, phone or signing changes.
 
+Local listening-marker updates now serialize their read–modify–replace transaction inside the single authenticated Waitress process. The concurrent Flask regression confirms both acknowledged book updates and pre-existing markers survive. See [local listening markers](../docs/DEVELOPMENT.md#local-listening-markers); no cross-process or native packaging claim.
+
 ## Desktop appearance
 
 The sound-aperture mark is rendered by `scripts/make_icon.swift` for the sidebar, browser and AppKit bundle icon. The independent listen. palette and shared layout treatment live in `listen_app/static/css/refresh.css`. Verify all five rendered routes and the embedded native resources when changing these assets.

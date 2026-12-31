@@ -1,10 +1,13 @@
 import json,os,re,secrets,tempfile,time
+from threading import Lock
 from flask import Blueprint,request,jsonify
 from .discovery import STORE
 sync=Blueprint('goodreads_sync',__name__)
 ROOT=STORE.parent
 STATE=ROOT/'goodreads-sync-state.json'
 TRACKING=ROOT/'listening-progress.json'
+# The local Waitress service dispatches requests on multiple threads.
+TRACKING_LOCK=Lock()
 TOKEN=ROOT/'service.token'
 ROOT.mkdir(parents=True,exist_ok=True)
 if not TOKEN.exists():
@@ -37,7 +40,12 @@ def state():
 def track():
     data=request.get_json(silent=True) or {};key=str(data.get('key',''))[:500];value=data.get('value')
     if not key or value not in ('want-to-listen','listening','finished'):return jsonify(error='Invalid progress'),400
-    values=read(TRACKING,{});values[key]={'state':value,'updated_at':time.time()};save(TRACKING,values)
+    # Atomic replacement protects readers from partial JSON, but does not
+    # serialize two read/modify/write transactions on the same document.
+    with TRACKING_LOCK:
+        values=read(TRACKING,{})
+        values[key]={'state':value,'updated_at':time.time()}
+        save(TRACKING,values)
     return jsonify(ok=True)
 
 def library_tracking(books):
