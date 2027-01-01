@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased desktop reliability candidate
+
+- Keep local library rows and transfer controls consistent when the selected folders or client change. Reject outdated browser-local transfer selections; retain existing direct-call validation.
+- Stabilize Downloads refresh and connection indicators (stacked review candidates; no released version change).
+
 ## 0.6.2
 
 - Introduce the Open Groove icon and solid porcelain, cobalt and navy-slate appearances.
