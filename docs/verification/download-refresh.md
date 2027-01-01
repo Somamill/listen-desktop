@@ -70,3 +70,32 @@ No change to the visual layout, translations, target identity, data paths,
 native wrapper, transfer confirmation or labelling of unknown provider
 health. Native WKWebView minimize/restore/back-forward behavior and genuine
 keyboard/VoiceOver acceptance still require testing on Mac.
+
+## Shared connection badge follow-up
+
+A separate connection-status read can start from the sidebar dialog, common
+page initialization or a successful Downloads list refresh. The provider
+readiness check is intentionally independent. An older result previously
+replaced a newer result; a failed request only changed the text label,
+leaving the green dot, dialog and previous torrent count inconsistent.
+The follow-up gives each request a generation, ignores outdated results
+(success and failure), validates HTTP status and the boolean connection
+field, and clears all stale indicators on a current failure. No new HTTP
+requests, provider behavior, proxy semantics, retry policy, labels, or
+backend changes.
+
+Run `node tests/connection_badge_harness.cjs` (also included as a targeted
+pytest test). The host V8 test executed the exact common inline function
+from the GitHub baseline and candidate, using a deferred fake fetch and
+DOM. Baseline 3/9; candidate 9/9: late old disconnection/failure/success,
+network/HTTP/invalid-response failure, clean disconnect, magnet handoff,
+and recovery. The initial full Flask-rendered regression was completed for
+#20, but this second pass was interrupted by cloud executor loss; the new
+Node/pytest entrypoint and all-suite/Mac WebKit rerun remain pending. No
+real provider or credentials were used.
+
+Integration: #16 and #18 both change `goodreads_sync.py`; #16 and #17
+both change `tests/test_app.py`; #16/#17/#18/#20 share `docs/DEVELOPMENT.md`
+and some project-context edits. Reconcile those overlaps explicitly when
+integrating; the Downloads and shared badge code itself is separate from
+those three changes. No combined runtime suite is claimed.

@@ -39,6 +39,9 @@ def run(tmp_path,measure_only=False):
 def test_download_refresh(tmp_path):
     run(tmp_path)
 
+def test_connection_badge():
+    subprocess.run(['node',str(ROOT/'tests/connection_badge_harness.cjs')],check=True)
+
 if __name__=='__main__':
     import sys
     with tempfile.TemporaryDirectory() as temp:
