@@ -1,18 +1,16 @@
 # listen.
 
-Independent Apple silicon Mac audiobook catalogue and discovery app with local library and external client handoff.
+[![Releases: DMG](https://img.shields.io/badge/Releases-DMG-26374D?style=flat&logo=github&logoColor=white)](https://github.com/Somamill/listen-desktop/releases) [![Support: Issues](https://img.shields.io/badge/Support-Issues-26374D?style=flat&logo=github&logoColor=white)](https://github.com/Somamill/listen-desktop/issues) [![Reddit: Max on dot.](https://img.shields.io/badge/Reddit-Max%20on%20dot.-AD3000?style=flat&logo=reddit&logoColor=white)](https://www.reddit.com/user/dot-app/)
 
-[Mac releases](https://github.com/Somamill/listen-desktop/releases) · [Open an issue](https://github.com/Somamill/listen-desktop/issues)
-
-**Documentation:** English · [日本語](OVERVIEW.ja.md) · [Deutsch](OVERVIEW.de.md)
+[Download DMG](https://github.com/Somamill/listen-desktop/releases/latest) | [Install](#install) | [Privacy](docs/PRIVACY.md) | [Support](https://github.com/Somamill/listen-desktop/issues) | [Max's dot. profile](https://www.reddit.com/user/dot-app/) | [Support Max on Ko-fi](https://ko-fi.com/somamill)
 
 <img src="listen_app/static/images/app-icon.png" width="96" alt="listen. Open Groove icon">
 
-[![Issues: Open](https://img.shields.io/badge/Issues-Open-26374D?style=flat&logo=github&logoColor=white)](https://github.com/Somamill/listen-desktop/issues) [![Reddit: Max on dot.](https://img.shields.io/badge/Reddit-Max%20on%20dot.-AD3000?style=flat&logo=reddit&logoColor=white)](https://www.reddit.com/user/dot-app/)
+Independent Apple silicon Mac audiobook catalogue, discovery and local library with external client handoff.
 
-[Issues](https://github.com/Somamill/listen-desktop/issues) | [Max on Reddit](https://www.reddit.com/user/dot-app/) | [Contact](#contact) | [Support Max on Ko-fi](https://ko-fi.com/somamill)
+**Direct Mac release:** [v0.6.2](https://github.com/Somamill/listen-desktop/releases/tag/v0.6.2), standard macOS 13+ or standalone macOS 15+.
 
-Audiobook discovery, torrent-client handoff and a local library for macOS.
+**Documentation:** English · [日本語](OVERVIEW.ja.md) · [Deutsch](OVERVIEW.de.md)
 
 **Independent from [sovo.](https://apps.apple.com/app/id6834434329), the native Apple audiobook player.** listen. does not install, replace or use sovo.’s library.
 
