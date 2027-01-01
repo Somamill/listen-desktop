@@ -37,3 +37,10 @@ Transfer cleanup now uses a cancellable idle event, serial completion, adaptive 
 The AppKit icon and web PNG use the approved Open Groove master. The desktop palette uses porcelain and cobalt, with navy slate in dark mode. The companion qBittorrent light and dark themes use the same palette through its existing Qt theme support. Packaging, local service, torrent routes and data ownership continue to use the existing paths.
 
 Open Groove refinement removes translucent materials and promotional copy from the desktop shell. The AppKit window and lock screen use standard opaque system backgrounds, and the loopback interface uses the existing porcelain, slate and cobalt palette. Discover, Settings, Downloads and Local library retain their existing actions while using flatter layouts and shorter copy. qBittorrent's independent companion theme needs no update for this pass.
+
+Downloads uses a single-flight visible-page refresh scheduler, bounded failure
+backoff, fresh-snapshot action eligibility and stale-read invalidation during
+explicit move/embedded operations. Surviving enabled action focus is restored.
+See docs/verification/download-refresh.md for actual rendered-script timing
+counts and Mac acceptance limits. The independent transfer worker and public
+release version remain unchanged.
