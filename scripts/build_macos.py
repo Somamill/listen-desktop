@@ -1,1 +1,153 @@
-IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiJCdWlsZCBhIHNlbGYtY29udGFpbmVkIGxpc3Rlbi5hcHAgYW5kIHJlbGVhc2UgYXJjaGl2ZXMgb24gdGhlIGN1cnJlbnQgTWFjIGFyY2hpdGVjdHVyZS4iIiIKaW1wb3J0IGFyZ3BhcnNlLGFzdCxoYXNobGliLGpzb24sb3MscGxhdGZvcm0scGxpc3RsaWIsc2h1dGlsLHNpZ25hbCxzdWJwcm9jZXNzLHN5cyx0ZW1wZmlsZSx0aW1lLHVybGxpYi5yZXF1ZXN0LHVybGxpYi5lcnJvcgpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKUk9PVD1QYXRoKF9fZmlsZV9fKS5yZXNvbHZlKCkucGFyZW50c1sxXQpWRVJTSU9OPW5leHQoYXN0LmxpdGVyYWxfZXZhbChub2RlLnZhbHVlKSBmb3Igbm9kZSBpbiBhc3QucGFyc2UoKFJPT1QvJ2xpc3Rlbl9hcHAvX19pbml0X18ucHknKS5yZWFkX3RleHQoKSkuYm9keSBpZiBpc2luc3RhbmNlKG5vZGUsYXN0LkFzc2lnbikgYW5kIGFueShpc2luc3RhbmNlKHRhcmdldCxhc3QuTmFtZSkgYW5kIHRhcmdldC5pZD09J19fdmVyc2lvbl9fJyBmb3IgdGFyZ2V0IGluIG5vZGUudGFyZ2V0cykpCmRlZiBydW4oYXJncywqKmt3YXJncyk6c3VicHJvY2Vzcy5ydW4oW3N0cih2KSBmb3IgdiBpbiBhcmdzXSxjaGVjaz1UcnVlLCoqa3dhcmdzKQpkZWYgc2lnbl9idW5kbGUoYXBwLGVudGl0bGVtZW50cyxpZGVudGl0eSxrZXljaGFpbj1Ob25lKToKICAgIGRlZiBzaWduKHBhdGgsZW50PU5vbmUpOgogICAgICAgIGFyZ3M9Wydjb2Rlc2lnbicsJy0tZm9yY2UnLCctLXNpZ24nLGlkZW50aXR5XQogICAgICAgIGlmIGtleWNoYWluOmFyZ3MrPVsnLS1rZXljaGFpbicsa2V5Y2hhaW5dCiAgICAgICAgaWYgaWRlbnRpdHkhPSctJzphcmdzKz1bJy0tb3B0aW9ucycsJ3J1bnRpbWUnLCctLXRpbWVzdGFtcCddCiAgICAgICAgaWYgZW50OmFyZ3MrPVsnLS1lbnRpdGxlbWVudHMnLGVudF0KICAgICAgICBydW4oWyphcmdzLHBhdGhdKQogICAgaWYgaWRlbnRpdHkhPSctJzoKICAgICAgICBtYWdpYz17YidceGNmXHhmYVx4ZWRceGZlJyxiJ1x4Y2VceGZhXHhlZFx4ZmUnLGInXHhmZVx4ZWRceGZhXHhjZicsYidceGZlXHhlZFx4ZmFceGNlJyxiJ1x4Y2FceGZlXHhiYVx4YmUnLGInXHhjYVx4ZmVceGJhXHhiZid9CiAgICAgICAgZm9yIHBhdGggaW4gc29ydGVkKGFwcC5yZ2xvYignKicpLGtleT1sYW1iZGEgcDpsZW4ocC5wYXJ0cykscmV2ZXJzZT1UcnVlKToKICAgICAgICAgICAgaWYgcGF0aC5pc19zeW1saW5rKCk6Y29udGludWUKICAgICAgICAgICAgaWYgcGF0aC5pc19maWxlKCk6CiAgICAgICAgICAgICAgICB3aXRoIHBhdGgub3BlbigncmInKSBhcyBzb3VyY2U6aGVhZGVyPXNvdXJjZS5yZWFkKDQpCiAgICAgICAgICAgICAgICBpZiBoZWFkZXIgaW4gbWFnaWM6c2lnbihwYXRoKQogICAgICAgICAgICBlbGlmIHBhdGguc3VmZml4PT0nLmZyYW1ld29yayc6c2lnbihwYXRoKQogICAgc2lnbihhcHAsZW50aXRsZW1lbnRzKQoKZGVmIG1haW4oKToKICAgIHBhcnNlcj1hcmdwYXJzZS5Bcmd1bWVudFBhcnNlcigpO3BhcnNlci5hZGRfYXJndW1lbnQoJy0tZG1nJyxhY3Rpb249J3N0b3JlX3RydWUnKTtwYXJzZXIuYWRkX2FyZ3VtZW50KCctLWVtYmVkZGVkLWVuZ2luZScsYWN0aW9uPSdzdG9yZV90cnVlJyk7YXJncz1wYXJzZXIucGFyc2VfYXJncygpCiAgICBpZiBzeXMucGxhdGZvcm0hPSdkYXJ3aW4nOnJhaXNlIFN5c3RlbUV4aXQoJ0J1aWxkIHRoZSBuYXRpdmUgYXBwIG9uIG1hY09TLicpCiAgICBtaW5fb3M9MTUgaWYgYXJncy5lbWJlZGRlZF9lbmdpbmUgZWxzZSAxMwogICAgaWYgYXJncy5lbWJlZGRlZF9lbmdpbmU6CiAgICAgICAgaW1wb3J0IGxpYnRvcnJlbnQKICAgICAgICBpZiBub3QgbGlidG9ycmVudC52ZXJzaW9uLnN0YXJ0c3dpdGgoJzIuMS4zLicpOgogICAgICAgICAgICByYWlzZSBTeXN0ZW1FeGl0KCdJbnN0YWxsIHRoZSBwaW5uZWQgZW1iZWRkZWQtZW5naW5lIGRlcGVuZGVuY3kgYmVmb3JlIHBhY2thZ2luZy4nKQogICAgb3MuY2hkaXIoUk9PVCk7b3MuZW52aXJvbi5zZXRkZWZhdWx0KCdNQUNPU1hfREVQTE9ZTUVOVF9UQVJHRVQnLGYne21pbl9vc30uMCcpCiAgICBhcmNoPSdhcm02NCcgaWYgcGxhdGZvcm0ubWFjaGluZSgpPT0nYXJtNjQnIGVsc2UgJ3g4Nl82NCcKICAgIGRpc3Q9Uk9PVC8nZGlzdCc7ZGlzdC5ta2RpcihleGlzdF9vaz1UcnVlKQogICAgc3RhZ2Vfcm9vdD1QYXRoKHRlbXBmaWxlLm1rZHRlbXAocHJlZml4PSdsaXN0ZW4tYnVpbGQtJykpCiAgICBvcy5lbnZpcm9uWydQWUlOU1RBTExFUl9DT05GSUdfRElSJ109c3RyKHN0YWdlX3Jvb3QvJ2NhY2hlJykKICAgIG9zLmVudmlyb24ucG9wKCdQWVRIT05QWUNBQ0hFUFJFRklYJyxOb25lKQogICAgb3MuZW52aXJvbi5wb3AoJ1BZVEhPTkRPTlRXUklURUJZVEVDT0RFJyxOb25lKQogICAgb3MuZW52aXJvblsnUFlUSE9OUEFUSCddPXN0cihST09UKQogICAgZW5naW5lX29wdGlvbnM9WyctLWNvbGxlY3QtYmluYXJpZXMnLCdsaWJ0b3JyZW50J10gaWYgYXJncy5lbWJlZGRlZF9lbmdpbmUgZWxzZSBbJy0tZXhjbHVkZS1tb2R1bGUnLCdsaWJ0b3JyZW50J10KICAgIHJ1bihbc3lzLmV4ZWN1dGFibGUsJy1tJywnUHlJbnN0YWxsZXInLCplbmdpbmVfb3B0aW9ucywnLS1ub2NvbmZpcm0nLCctLWNsZWFuJywnLS1vbmVkaXInLCctLW5hbWUnLCdsaXN0ZW4tc2VydmVyJywnLS1kaXN0cGF0aCcsc3RhZ2Vfcm9vdC8nYmFja2VuZCcsJy0td29ya3BhdGgnLHN0YWdlX3Jvb3QvJ3dvcmsnLCctLXNwZWNwYXRoJyxzdGFnZV9yb290LCctLXBhdGhzJyxST09ULCctLWFkZC1kYXRhJyxmJ3tST09UfS9saXN0ZW5fYXBwL3RlbXBsYXRlczpsaXN0ZW5fYXBwL3RlbXBsYXRlcycsJy0tYWRkLWRhdGEnLGYne1JPT1R9L2xpc3Rlbl9hcHAvc3RhdGljOmxpc3Rlbl9hcHAvc3RhdGljJywnLS1hZGQtZGF0YScsZid7Uk9PVH0vbGlzdGVuX2FwcC9sb2NhbGVzOmxpc3Rlbl9hcHAvbG9jYWxlcycsJy0tY29sbGVjdC1zdWJtb2R1bGVzJywna2V5cmluZy5iYWNrZW5kcycsJy0tY29weS1tZXRhZGF0YScsJ2tleXJpbmcnLCctLWNvcHktbWV0YWRhdGEnLCdxYml0dG9ycmVudC1hcGknLCctLWNvcHktbWV0YWRhdGEnLCd0cmFuc21pc3Npb24tcnBjJywnLS1jb3B5LW1ldGFkYXRhJywnZGVsdWdlLXdlYi1jbGllbnQnLCdsaXN0ZW5fc2VydmVyLnB5J10pCiAgICBhcHA9c3RhZ2Vfcm9vdC8nbGlzdGVuLmFwcCcKICAgIGlmIGFwcC5leGlzdHMoKTpzaHV0aWwucm10cmVlKGFwcCkKICAgIGNvbnRlbnRzPWFwcC8nQ29udGVudHMnOyhjb250ZW50cy8nTWFjT1MnKS5ta2RpcihwYXJlbnRzPVRydWUpOyhjb250ZW50cy8nUmVzb3VyY2VzJykubWtkaXIoKQogICAgc2h1dGlsLmNvcHl0cmVlKHN0YWdlX3Jvb3QvJ2JhY2tlbmQvbGlzdGVuLXNlcnZlcicsY29udGVudHMvJ1Jlc291cmNlcy9zZXJ2ZXInLHN5bWxpbmtzPVRydWUpCiAgICBzaHV0aWwuY29weTIoUk9PVC8nbmF0aXZlL0FwcEljb24uaWNucycsY29udGVudHMvJ1Jlc291cmNlcy9BcHBJY29uLmljbnMnKQogICAgZm9yIHNvdXJjZSBpbiAoUk9PVC8nbGlzdGVuX2FwcC9sb2NhbGVzJykuZ2xvYignKi5qc29uJyk6CiAgICAgICAgbG9jYWxlID0gY29udGVudHMvJ1Jlc291cmNlcycvKHNvdXJjZS5zdGVtKycubHByb2onKTtsb2NhbGUubWtkaXIoKQogICAgICAgIG1lc3NhZ2VzPWpzb24ubG9hZHMoc291cmNlLnJlYWRfdGV4dCgpKQogICAgICAgIChsb2NhbGUvJ0xvY2FsaXphYmxlLnN0cmluZ3MnKS53cml0ZV90ZXh0KCcnLmpvaW4oanNvbi5kdW1wcyhrLGVuc3VyZV9hc2NpaT1GYWxzZSkrJyA9ICcranNvbi5kdW1wcyh2LGVuc3VyZV9hc2NpaT1GYWxzZSkrJztcbicgZm9yIGssdiBpbiBtZXNzYWdlcy5pdGVtcygpKSkKCiAgICBmb3IgbmFtZSBpbiBbJ0xJQ0VOU0UnLCdUSElSRF9QQVJUWV9OT1RJQ0VTLm1kJ106CiAgICAgICAgaWYgKFJPT1QvbmFtZSkuZXhpc3RzKCk6c2h1dGlsLmNvcHkyKFJPT1QvbmFtZSxjb250ZW50cy8nUmVzb3VyY2VzJy9uYW1lKQogICAgZnJvbSBpbXBvcnRsaWIubWV0YWRhdGEgaW1wb3J0IGRpc3RyaWJ1dGlvbnMKICAgIGxpY2Vuc2VzPWNvbnRlbnRzLydSZXNvdXJjZXMvbGljZW5zZXMnO2xpY2Vuc2VzLm1rZGlyKCkKICAgIGZvciBkaXN0cmlidXRpb24gaW4gZGlzdHJpYnV0aW9ucygpOgogICAgICAgIG5hbWU9ZGlzdHJpYnV0aW9uLm1ldGFkYXRhLmdldCgnTmFtZScsJ3BhY2thZ2UnKS5yZXBsYWNlKCcvJywnXycpCiAgICAgICAgZm9yIGVudHJ5IGluIGRpc3RyaWJ1dGlvbi5maWxlcyBvciBbXToKICAgICAgICAgICAgYmFzZT1QYXRoKHN0cihlbnRyeSkpLm5hbWUuY2FzZWZvbGQoKQogICAgICAgICAgICBpZiBiYXNlLnN0YXJ0c3dpdGgoKCdsaWNlbnNlJywnY29weWluZycsJ25vdGljZScsJ2F1dGhvcnMnKSk6CiAgICAgICAgICAgICAgICBzb3VyY2U9UGF0aChkaXN0cmlidXRpb24ubG9jYXRlX2ZpbGUoZW50cnkpKQogICAgICAgICAgICAgICAgaWYgc291cmNlLmlzX2ZpbGUoKToKICAgICAgICAgICAgICAgICAgICByZWxhdGl2ZT1QYXRoKCpbcGFydCBmb3IgcGFydCBpbiBQYXRoKHN0cihlbnRyeSkpLnBhcnRzIGlmIHBhcnQgbm90IGluICgnLicsJy4uJywnLycpXSkKICAgICAgICAgICAgICAgICAgICB0YXJnZXQ9bGljZW5zZXMvbmFtZS9yZWxhdGl2ZTt0YXJnZXQucGFyZW50Lm1rZGlyKHBhcmVudHM9VHJ1ZSxleGlzdF9vaz1UcnVlKTtzaHV0aWwuY29weWZpbGUoc291cmNlLHRhcmdldCkKICAgIGlmIChST09ULydkb2NzL2xpY2Vuc2VzJykuZXhpc3RzKCk6c2h1dGlsLmNvcHl0cmVlKFJPT1QvJ2RvY3MvbGljZW5zZXMnLGxpY2Vuc2VzLydweXRob24nLGRpcnNfZXhpc3Rfb2s9VHJ1ZSkKICAgIGluZm89eydDRkJ1bmRsZUV4ZWN1dGFibGUnOidsaXN0ZW4nLCdDRkJ1bmRsZUlkZW50aWZpZXInOidpby5naXRodWIuc29tYW1pbGwubGlzdGVuJywnQ0ZCdW5kbGVOYW1lJzonbGlzdGVuLicsJ0NGQnVuZGxlRGlzcGxheU5hbWUnOidsaXN0ZW4uJywnTlNIdW1hblJlYWRhYmxlQ29weXJpZ2h0JzonwqkgMjAyNyBNYXggTWlsbGVyJywnQ0ZCdW5kbGVWZXJzaW9uJzpWRVJTSU9OLCdDRkJ1bmRsZVNob3J0VmVyc2lvblN0cmluZyc6VkVSU0lPTiwnQ0ZCdW5kbGVQYWNrYWdlVHlwZSc6J0FQUEwnLCdDRkJ1bmRsZUljb25GaWxlJzonQXBwSWNvbicsJ0xTTWluaW11bVN5c3RlbVZlcnNpb24nOmYne21pbl9vc30uMCcsJ0NGQnVuZGxlRGV2ZWxvcG1lbnRSZWdpb24nOidlbicsJ05TSGlnaFJlc29sdXRpb25DYXBhYmxlJzpUcnVlLCdOU0FwcGxlRXZlbnRzVXNhZ2VEZXNjcmlwdGlvbic6J1JlYWQgdGhlIEdvb2RyZWFkcyBib29rIG9yIGJvb2tzaGVsZiBwYWdlIHlvdSBjaG9vc2UgaW4gU2FmYXJpIHRvIGZpbmQgYXVkaW9ib29rIGVkaXRpb25zIGFuZCBpbXBvcnQgeW91ciByZWFkaW5nIGxpc3QuIFBhc3N3b3JkcyBhbmQgY29va2llcyBzdGF5IGluIFNhZmFyaS4nLCdOU0FwcFRyYW5zcG9ydFNlY3VyaXR5Jzp7J05TQWxsb3dzTG9jYWxOZXR3b3JraW5nJzpUcnVlfSwnQ0ZCdW5kbGVVUkxUeXBlcyc6W3snQ0ZCdW5kbGVVUkxOYW1lJzonbGlzdGVuLiBHb29kcmVhZHMgYm9vayBoYW5kb2ZmJywnQ0ZCdW5kbGVVUkxTY2hlbWVzJzpbJ2xpc3RlbiddLCdDRkJ1bmRsZVR5cGVSb2xlJzonVmlld2VyJ31dfQogICAgKGNvbnRlbnRzLydJbmZvLnBsaXN0Jykud3JpdGVfYnl0ZXMocGxpc3RsaWIuZHVtcHMoaW5mbykpCiAgICBydW4oWydzd2lmdGMnLCctdGFyZ2V0JyxmJ3thcmNofS1hcHBsZS1tYWNvc3h7bWluX29zfS4wJywnbmF0aXZlL0xpc3Rlbi5zd2lmdCcsJy1vJyxjb250ZW50cy8nTWFjT1MvbGlzdGVuJywnLWZyYW1ld29yaycsJ0FwcEtpdCcsJy1mcmFtZXdvcmsnLCdXZWJLaXQnLCctZnJhbWV3b3JrJywnTG9jYWxBdXRoZW50aWNhdGlvbiddKQogICAgZW50PXN0YWdlX3Jvb3QvJ2VudGl0bGVtZW50cy5wbGlzdCc7ZW50LndyaXRlX2J5dGVzKHBsaXN0bGliLmR1bXBzKHsnY29tLmFwcGxlLnNlY3VyaXR5LmF1dG9tYXRpb24uYXBwbGUtZXZlbnRzJzpUcnVlfSkpCiAgICAjIFJlbW92ZSBGaW5kZXIgcHJlc2VudGF0aW9uIG1ldGFkYXRhIGZyb20gZ2VuZXJhdGVkIGJ1aWxkIGZpbGVzIG9ubHkuCiAgICAjIFByZXNlcnZlIHF1YXJhbnRpbmUgYW5kIGFsbCBzZWN1cml0eS1yZWxhdGVkIGF0dHJpYnV0ZXMuCiAgICBmb3IgYXR0cmlidXRlIGluICgnY29tLmFwcGxlLkZpbmRlckluZm8nLCdjb20uYXBwbGUuUmVzb3VyY2VGb3JrJyk6CiAgICAgICAgc3VicHJvY2Vzcy5ydW4oWyd4YXR0cicsJy1kcicsYXR0cmlidXRlLHN0cihhcHApXSxzdGRvdXQ9c3VicHJvY2Vzcy5ERVZOVUxMLHN0ZGVycj1zdWJwcm9jZXNzLkRFVk5VTEwsY2hlY2s9RmFsc2UpCiAgICAjIFB5SW5zdGFsbGVyIHNpZ25zIGVtYmVkZGVkIGJpbmFyaWVzIGZpcnN0OyBzaWduIHRoZSBvdXRlciBuYXRpdmUgYnVuZGxlIGxhc3QuCiAgICBzaWduX2J1bmRsZShhcHAsZW50LG9zLmVudmlyb24uZ2V0KCdMSVNURU5fU0lHTl9JREVOVElUWScsJy0nKSxvcy5lbnZpcm9uLmdldCgnTElTVEVOX1NJR05fS0VZQ0hBSU4nKSkKICAgIHJ1bihbJ2NvZGVzaWduJywnLS12ZXJpZnknLCctLWRlZXAnLCctLXN0cmljdCcsYXBwXSkKICAgICMgVGhlIHBsaXN0IG11c3Qgbm90IGFkdmVydGlzZSBhbiBvbGRlciBPUyB0aGFuIGFueSBidW5kbGVkIG5hdGl2ZSBkZXBlbmRlbmN5LgogICAgZnJvbSBtYWNob2xpYi5NYWNoTyBpbXBvcnQgTWFjaE8KICAgIG1hZ2ljPXtiJ1x4Y2ZceGZhXHhlZFx4ZmUnLGInXHhjZVx4ZmFceGVkXHhmZScsYidceGZlXHhlZFx4ZmFceGNmJyxiJ1x4ZmVceGVkXHhmYVx4Y2UnLGInXHhjYVx4ZmVceGJhXHhiZScsYidceGNhXHhmZVx4YmFceGJmJ30KICAgIGZvciBiaW5hcnkgaW4gYXBwLnJnbG9iKCcqJyk6CiAgICAgICAgaWYgbm90IGJpbmFyeS5pc19maWxlKCkgb3IgYmluYXJ5LmlzX3N5bWxpbmsoKTpjb250aW51ZQogICAgICAgIHdpdGggYmluYXJ5Lm9wZW4oJ3JiJykgYXMgc291cmNlOmhlYWRlcj1zb3VyY2UucmVhZCg0KQogICAgICAgIGlmIGhlYWRlciBub3QgaW4gbWFnaWM6Y29udGludWUKICAgICAgICBmb3IgaW1hZ2UgaW4gTWFjaE8oc3RyKGJpbmFyeSkpLmhlYWRlcnM6CiAgICAgICAgICAgIGZvciBjb21tYW5kLGJvZHksXyBpbiBpbWFnZS5jb21tYW5kczoKICAgICAgICAgICAgICAgIG1pbmltdW09Z2V0YXR0cihib2R5LCdtaW5vcycsMCkgaWYgY29tbWFuZC5jbWQ9PTB4MzIgZWxzZSBnZXRhdHRyKGJvZHksJ3ZlcnNpb24nLDApIGlmIGNvbW1hbmQuY21kPT0weDI0IGVsc2UgMAogICAgICAgICAgICAgICAgaWYgbWluaW11bT5taW5fb3M8PDE2OnJhaXNlIFJ1bnRpbWVFcnJvcihmJ0J1bmRsZWQgYmluYXJ5IHJlcXVpcmVzIGEgbmV3ZXIgbWFjT1MgdGhhbiB7bWluX29zfTogJytzdHIoYmluYXJ5LnJlbGF0aXZlX3RvKGFwcCkpKQogICAgcHJpbnQoJ0J1bmRsZWQgbmF0aXZlIGRlcGVuZGVuY3kgbWluaW11bS1PUyBjaGVjayBwYXNzZWQuJykKCiAgICAjIFJlamVjdCBzdGFsZSBmcm96ZW4gYnl0ZWNvZGUgYmVmb3JlIHB1Ymxpc2hpbmcgYSBwYWNrYWdlLgogICAgZnJvbSBQeUluc3RhbGxlci5hcmNoaXZlLnJlYWRlcnMgaW1wb3J0IENBcmNoaXZlUmVhZGVyCiAgICBpbXBvcnQgdHlwZXMKICAgIGFyY2hpdmVfcmVhZGVyPUNBcmNoaXZlUmVhZGVyKHN0cihjb250ZW50cy8nUmVzb3VyY2VzL3NlcnZlci9saXN0ZW4tc2VydmVyJykpCiAgICBmcm96ZW49YXJjaGl2ZV9yZWFkZXIub3Blbl9lbWJlZGRlZF9hcmNoaXZlKCdQWVoucHl6JykuZXh0cmFjdCgnbGlzdGVuX2FwcC5zZXJ2ZXInKQogICAgZW50cnk9bmV4dCh2YWx1ZSBmb3IgdmFsdWUgaW4gZnJvemVuLmNvX2NvbnN0cyBpZiBpc2luc3RhbmNlKHZhbHVlLHR5cGVzLkNvZGVUeXBlKSBhbmQgdmFsdWUuY29fbmFtZT09J21haW4nKQogICAgaWYgJ293bmVyX3BpZCcgbm90IGluIHN0cihlbnRyeS5jb19jb25zdHMpOnJhaXNlIFJ1bnRpbWVFcnJvcignRnJvemVuIHNlcnZpY2UgZG9lcyBub3QgbWF0Y2ggdGhlIGN1cnJlbnQgbGF1bmNoZXIgaGFuZHNoYWtlLicpCiAgICAjIEV4ZXJjaXNlIHRoZSBhY3R1YWwgZnJvemVuIHNlcnZpY2UvbGF1bmNoZXIgcHJvdG9jb2wgYmVmb3JlIG1ha2luZyBhcmNoaXZlcy4KICAgIGNoZWNrX3Jvb3Q9c3RhZ2Vfcm9vdC8nc2VydmljZS1jaGVjayc7Y2hlY2tfcm9vdC5ta2RpcigpCiAgICBlbnY9ZGljdChvcy5lbnZpcm9uLExJU1RFTl9EQVRBX0RJUj1zdHIoY2hlY2tfcm9vdCksTElTVEVOX09XTkVSX1BJRD1zdHIob3MuZ2V0cGlkKCkpKQogICAgbG9nX3BhdGg9c3RhZ2Vfcm9vdC8nc2VydmljZS1jaGVjay5sb2cnCiAgICB3aXRoIGxvZ19wYXRoLm9wZW4oJ3diJykgYXMgbG9nOgogICAgICAgIHByb2Nlc3M9c3VicHJvY2Vzcy5Qb3Blbihbc3RyKGNvbnRlbnRzLydSZXNvdXJjZXMvc2VydmVyL2xpc3Rlbi1zZXJ2ZXInKV0sZW52PWVudixzdGRvdXQ9bG9nLHN0ZGVycj1sb2csc3RhcnRfbmV3X3Nlc3Npb249VHJ1ZSkKICAgICAgICB0cnk6CiAgICAgICAgICAgIGNvbm5lY3Rpb25fcGF0aD1jaGVja19yb290Lydjb25uZWN0aW9uLmpzb24nCiAgICAgICAgICAgIGZvciBfIGluIHJhbmdlKDEwMCk6CiAgICAgICAgICAgICAgICBpZiBjb25uZWN0aW9uX3BhdGguZXhpc3RzKCk6YnJlYWsKICAgICAgICAgICAgICAgIGlmIHByb2Nlc3MucG9sbCgpIGlzIG5vdCBOb25lOnJhaXNlIFJ1bnRpbWVFcnJvcignQnVuZGxlZCBzZXJ2aWNlIGV4aXRlZDogJytsb2dfcGF0aC5yZWFkX3RleHQoZXJyb3JzPSdyZXBsYWNlJylbLTIwMDA6XSkKICAgICAgICAgICAgICAgIHRpbWUuc2xlZXAoLjEpCiAgICAgICAgICAgIGlmIG5vdCBjb25uZWN0aW9uX3BhdGguZXhpc3RzKCk6cmFpc2UgUnVudGltZUVycm9yKCdCdW5kbGVkIHNlcnZpY2Ugc3RhcnR1cCB0aW1lZCBvdXQuJykKICAgICAgICAgICAgY29ubmVjdGlvbj1qc29uLmxvYWRzKGNvbm5lY3Rpb25fcGF0aC5yZWFkX3RleHQoKSkKICAgICAgICAgICAgYXNzZXJ0IGlzaW5zdGFuY2UoY29ubmVjdGlvblsncG9ydCddLGludCksJ1NlcnZpY2UgcG9ydCBtdXN0IGJlIG51bWVyaWMuJwogICAgICAgICAgICBhc3NlcnQgY29ubmVjdGlvblsnb3duZXJfcGlkJ109PW9zLmdldHBpZCgpLCdTZXJ2aWNlIGxhdW5jaGVyIGlkZW50aXR5IG1pc21hdGNoLicKICAgICAgICAgICAgdXJsPSdodHRwOi8vMTI3LjAuMC4xOicrc3RyKGNvbm5lY3Rpb25bJ3BvcnQnXSkrJy9hcGkvaGVhbHRoJwogICAgICAgICAgICByZXF1ZXN0PXVybGxpYi5yZXF1ZXN0LlJlcXVlc3QodXJsLGhlYWRlcnM9eydYLUxpc3Rlbi1Ub2tlbic6Y29ubmVjdGlvblsndG9rZW4nXX0pCiAgICAgICAgICAgIHdpdGggdXJsbGliLnJlcXVlc3QudXJsb3BlbihyZXF1ZXN0LHRpbWVvdXQ9NSkgYXMgcmVzcG9uc2U6YXNzZXJ0IGpzb24ubG9hZChyZXNwb25zZSlbJ3ZlcnNpb24nXT09VkVSU0lPTgogICAgICAgICAgICBiYXNlPSdodHRwOi8vMTI3LjAuMC4xOicrc3RyKGNvbm5lY3Rpb25bJ3BvcnQnXSkKICAgICAgICAgICAgZGVmIGZyZXNoX2dldChwYXRoKToKICAgICAgICAgICAgICAgIHdpdGggdXJsbGliLnJlcXVlc3QudXJsb3Blbih1cmxsaWIucmVxdWVzdC5SZXF1ZXN0KGJhc2UrcGF0aCxoZWFkZXJzPXsnWC1MaXN0ZW4tVG9rZW4nOmNvbm5lY3Rpb25bJ3Rva2VuJ119KSx0aW1lb3V0PTgpIGFzIHJlc3BvbnNlOnJldHVybiByZXNwb25zZS5yZWFkKCkKICAgICAgICAgICAgcHJlZnM9anNvbi5sb2FkcyhmcmVzaF9nZXQoJy9hcGkvc2V0dGluZ3MnKSkKICAgICAgICAgICAgYXNzZXJ0IHByZWZzWydjbGllbnQnXVsndHlwZSddPT0nbWFnbmV0JywnRnJlc2ggaW5zdGFsbHMgbXVzdCBub3QgcmVxdWlyZSBhIHByZWNvbmZpZ3VyZWQgV2ViIFVJLicKICAgICAgICAgICAgYXNzZXJ0IHByZWZzWydsYW5ndWFnZXMnXT09W10gYW5kIHByZWZzWydleGNsdWRlZF9jYXRlZ29yaWVzJ109PVtdIGFuZCBwcmVmc1snY29tcGxldGVkX2ZvbGRlciddPT0nJywnUGVyc29uYWwgcHJlZmVyZW5jZXMgbXVzdCBub3QgZW50ZXIgZnJlc2ggcGFja2FnZXMuJwogICAgICAgICAgICBmb3IgcGFnZSBpbiAoJy8nLCcvZGlzY292ZXInLCcvc2V0dGluZ3MnLCcvc3RhdHVzJywnL2xpYnJhcnknKToKICAgICAgICAgICAgICAgIGh0bWw9ZnJlc2hfZ2V0KHBhZ2UpCiAgICAgICAgICAgICAgICBhc3NlcnQgYidUcmFjZWJhY2snIG5vdCBpbiBodG1sIGFuZCBiJ0ludmFsaWQgb3JpZ2luJyBub3QgaW4gaHRtbCxwYWdlCiAgICAgICAgICAgIGFzc2VydCBjb25uZWN0aW9uX3BhdGguc3RhdCgpLnN0X21vZGUgJiAwbzA3NyA9PSAwLCdMb2NhbCBjb25uZWN0aW9uIGRhdGEgbXVzdCBiZSBwcml2YXRlLicKCiAgICAgICAgICAgIHRyeTp1cmxsaWIucmVxdWVzdC51cmxvcGVuKHVybCx0aW1lb3V0PTUpCiAgICAgICAgICAgIGV4Y2VwdCB1cmxsaWIuZXJyb3IuSFRUUEVycm9yIGFzIGV4Yzphc3NlcnQgZXhjLmNvZGU9PTQwMQogICAgICAgICAgICBlbHNlOnJhaXNlIFJ1bnRpbWVFcnJvcignQnVuZGxlZCBzZXJ2aWNlIGFjY2VwdGVkIGFuIHVuYXV0aGVudGljYXRlZCByZXF1ZXN0LicpCiAgICAgICAgZmluYWxseToKICAgICAgICAgICAgdHJ5Om9zLmtpbGxwZyhwcm9jZXNzLnBpZCxzaWduYWwuU0lHVEVSTSkKICAgICAgICAgICAgZXhjZXB0IFByb2Nlc3NMb29rdXBFcnJvcjpwYXNzCiAgICAgICAgICAgIHByb2Nlc3Mud2FpdCh0aW1lb3V0PTUpCiAgICBwcmludCgnQnVuZGxlZCBmcmVzaC1pbnN0YWxsIHBhZ2VzLCBuZXV0cmFsIGRlZmF1bHRzLCBzdGFydHVwLCBsYXVuY2hlciBpZGVudGl0eSwgYW5kIGF1dGhlbnRpY2F0aW9uIGNoZWNrcyBwYXNzZWQuJykKICAgIGZsYXZvcj0nLWVtYmVkZGVkJyBpZiBhcmdzLmVtYmVkZGVkX2VuZ2luZSBlbHNlICcnCiAgICBhcmNoaXZlPWRpc3QvZidsaXN0ZW4te1ZFUlNJT059LW1hY09TLXthcmNofXtmbGF2b3J9LnppcCc7cnVuKFsnZGl0dG8nLCctYycsJy1rJywnLS1zZXF1ZXN0ZXJSc3JjJywnLS1rZWVwUGFyZW50JyxhcHAsYXJjaGl2ZV0pCiAgICBhcnRpZmFjdHM9W2FyY2hpdmVdCiAgICBpZiBhcmdzLmRtZzoKICAgICAgICBzdGFnZT1zdGFnZV9yb290LydkbWcnO3N0YWdlLm1rZGlyKHBhcmVudHM9VHJ1ZSxleGlzdF9vaz1UcnVlKQogICAgICAgIHRhcmdldD1zdGFnZS8nbGlzdGVuLmFwcCcKICAgICAgICBpZiB0YXJnZXQuZXhpc3RzKCk6c2h1dGlsLnJtdHJlZSh0YXJnZXQpCiAgICAgICAgc2h1dGlsLmNvcHl0cmVlKGFwcCx0YXJnZXQsc3ltbGlua3M9VHJ1ZSkKICAgICAgICBsaW5rPXN0YWdlLydBcHBsaWNhdGlvbnMnCiAgICAgICAgaWYgbm90IGxpbmsuZXhpc3RzKCk6bGluay5zeW1saW5rX3RvKCcvQXBwbGljYXRpb25zJykKICAgICAgICBkbWc9ZGlzdC9mJ2xpc3Rlbi17VkVSU0lPTn0tbWFjT1Mte2FyY2h9e2ZsYXZvcn0uZG1nJwogICAgICAgIGlmIGRtZy5leGlzdHMoKTpkbWcudW5saW5rKCkKICAgICAgICBydW4oWydoZGl1dGlsJywnY3JlYXRlJywnLXZvbG5hbWUnLCdsaXN0ZW4uJywnLXNyY2ZvbGRlcicsc3RhZ2UsJy1vdicsJy1mb3JtYXQnLCdVRFpPJyxkbWddKTthcnRpZmFjdHMuYXBwZW5kKGRtZykKICAgIChkaXN0L2YnU0hBMjU2U1VNUy17YXJjaH17Zmxhdm9yfS50eHQnKS53cml0ZV90ZXh0KCcnLmpvaW4oaGFzaGxpYi5zaGEyNTYoYS5yZWFkX2J5dGVzKCkpLmhleGRpZ2VzdCgpKycgICcrYS5uYW1lKydcbicgZm9yIGEgaW4gYXJ0aWZhY3RzKSkKICAgIChST09ULydidWlsZCcpLm1rZGlyKGV4aXN0X29rPVRydWUpOyhST09ULydidWlsZC9hcHAtcGF0aC50eHQnKS53cml0ZV90ZXh0KHN0cihhcHApKQogICAgcHJpbnQoJ0FwcCBidW5kbGU6JyxhcHApCiAgICBwcmludCgnQnVpbHQ6JywqW3N0cihhKSBmb3IgYSBpbiBhcnRpZmFjdHNdLHNlcD0nXG4nKQppZiBfX25hbWVfXz09J19fbWFpbl9fJzptYWluKCkK
+#!/usr/bin/env python3
+"""Build a self-contained listen.app and release archives on the current Mac architecture."""
+import argparse,ast,hashlib,json,os,platform,plistlib,shutil,signal,subprocess,sys,tempfile,time,urllib.request,urllib.error
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+VERSION=next(ast.literal_eval(node.value) for node in ast.parse((ROOT/'listen_app/__init__.py').read_text()).body if isinstance(node,ast.Assign) and any(isinstance(target,ast.Name) and target.id=='__version__' for target in node.targets))
+def run(args,**kwargs):subprocess.run([str(v) for v in args],check=True,**kwargs)
+def sign_bundle(app,entitlements,identity,keychain=None):
+    def sign(path,ent=None):
+        args=['codesign','--force','--sign',identity]
+        if keychain:args+=['--keychain',keychain]
+        if identity!='-':args+=['--options','runtime','--timestamp']
+        if ent:args+=['--entitlements',ent]
+        run([*args,path])
+    if identity!='-':
+        magic={b'\xcf\xfa\xed\xfe',b'\xce\xfa\xed\xfe',b'\xfe\xed\xfa\xcf',b'\xfe\xed\xfa\xce',b'\xca\xfe\xba\xbe',b'\xca\xfe\xba\xbf'}
+        for path in sorted(app.rglob('*'),key=lambda p:len(p.parts),reverse=True):
+            if path.is_symlink():continue
+            if path.is_file():
+                with path.open('rb') as source:header=source.read(4)
+                if header in magic:sign(path)
+            elif path.suffix=='.framework':sign(path)
+    sign(app,entitlements)
+
+def main():
+    parser=argparse.ArgumentParser();parser.add_argument('--dmg',action='store_true');parser.add_argument('--embedded-engine',action='store_true');args=parser.parse_args()
+    if sys.platform!='darwin':raise SystemExit('Build the native app on macOS.')
+    min_os=15 if args.embedded_engine else 13
+    if args.embedded_engine:
+        import libtorrent
+        if not libtorrent.version.startswith('2.1.3.'):
+            raise SystemExit('Install the pinned embedded-engine dependency before packaging.')
+    os.chdir(ROOT);os.environ.setdefault('MACOSX_DEPLOYMENT_TARGET',f'{min_os}.0')
+    arch='arm64' if platform.machine()=='arm64' else 'x86_64'
+    dist=ROOT/'dist';dist.mkdir(exist_ok=True)
+    stage_root=Path(tempfile.mkdtemp(prefix='listen-build-'))
+    os.environ['PYINSTALLER_CONFIG_DIR']=str(stage_root/'cache')
+    os.environ.pop('PYTHONPYCACHEPREFIX',None)
+    os.environ.pop('PYTHONDONTWRITEBYTECODE',None)
+    os.environ['PYTHONPATH']=str(ROOT)
+    engine_options=['--collect-binaries','libtorrent'] if args.embedded_engine else ['--exclude-module','libtorrent']
+    run([sys.executable,'-m','PyInstaller',*engine_options,'--noconfirm','--clean','--onedir','--name','listen-server','--distpath',stage_root/'backend','--workpath',stage_root/'work','--specpath',stage_root,'--paths',ROOT,'--add-data',f'{ROOT}/listen_app/templates:listen_app/templates','--add-data',f'{ROOT}/listen_app/static:listen_app/static','--add-data',f'{ROOT}/listen_app/locales:listen_app/locales','--collect-submodules','keyring.backends','--copy-metadata','keyring','--copy-metadata','qbittorrent-api','--copy-metadata','transmission-rpc','--copy-metadata','deluge-web-client','listen_server.py'])
+    app=stage_root/'listen.app'
+    if app.exists():shutil.rmtree(app)
+    contents=app/'Contents';(contents/'MacOS').mkdir(parents=True);(contents/'Resources').mkdir()
+    shutil.copytree(stage_root/'backend/listen-server',contents/'Resources/server',symlinks=True)
+    shutil.copy2(ROOT/'native/AppIcon.icns',contents/'Resources/AppIcon.icns')
+    for source in (ROOT/'listen_app/locales').glob('*.json'):
+        locale = contents/'Resources'/(source.stem+'.lproj');locale.mkdir()
+        messages=json.loads(source.read_text())
+        (locale/'Localizable.strings').write_text(''.join(json.dumps(k,ensure_ascii=False)+' = '+json.dumps(v,ensure_ascii=False)+';\n' for k,v in messages.items()))
+
+    for name in ['LICENSE','THIRD_PARTY_NOTICES.md']:
+        if (ROOT/name).exists():shutil.copy2(ROOT/name,contents/'Resources'/name)
+    from importlib.metadata import distributions
+    licenses=contents/'Resources/licenses';licenses.mkdir()
+    for distribution in distributions():
+        name=distribution.metadata.get('Name','package').replace('/','_')
+        for entry in distribution.files or []:
+            base=Path(str(entry)).name.casefold()
+            if base.startswith(('license','copying','notice','authors')):
+                source=Path(distribution.locate_file(entry))
+                if source.is_file():
+                    relative=Path(*[part for part in Path(str(entry)).parts if part not in ('.','..','/')])
+                    target=licenses/name/relative;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,target)
+    if (ROOT/'docs/licenses').exists():shutil.copytree(ROOT/'docs/licenses',licenses/'python',dirs_exist_ok=True)
+    info={'CFBundleExecutable':'listen','CFBundleIdentifier':'io.github.somamill.listen','CFBundleName':'listen.','CFBundleDisplayName':'listen.','NSHumanReadableCopyright':'© 2027 Max Miller','CFBundleVersion':VERSION,'CFBundleShortVersionString':VERSION,'CFBundlePackageType':'APPL','CFBundleIconFile':'AppIcon','LSMinimumSystemVersion':f'{min_os}.0','CFBundleDevelopmentRegion':'en','NSHighResolutionCapable':True,'NSAppleEventsUsageDescription':'Read the Goodreads book or bookshelf page you choose in Safari to find audiobook editions and import your reading list. Passwords and cookies stay in Safari.','NSAppTransportSecurity':{'NSAllowsLocalNetworking':True},'CFBundleURLTypes':[{'CFBundleURLName':'listen. Goodreads book handoff','CFBundleURLSchemes':['listen'],'CFBundleTypeRole':'Viewer'}]}
+    (contents/'Info.plist').write_bytes(plistlib.dumps(info))
+    run(['swiftc','-target',f'{arch}-apple-macosx{min_os}.0','native/Listen.swift','-o',contents/'MacOS/listen','-framework','AppKit','-framework','WebKit','-framework','LocalAuthentication'])
+    ent=stage_root/'entitlements.plist';ent.write_bytes(plistlib.dumps({'com.apple.security.automation.apple-events':True}))
+    # Remove Finder presentation metadata from generated build files only.
+    # Preserve quarantine and all security-related attributes.
+    for attribute in ('com.apple.FinderInfo','com.apple.ResourceFork'):
+        subprocess.run(['xattr','-dr',attribute,str(app)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=False)
+    # PyInstaller signs embedded binaries first; sign the outer native bundle last.
+    sign_bundle(app,ent,os.environ.get('LISTEN_SIGN_IDENTITY','-'),os.environ.get('LISTEN_SIGN_KEYCHAIN'))
+    run(['codesign','--verify','--deep','--strict',app])
+    # The plist must not advertise an older OS than any bundled native dependency.
+    from macholib.MachO import MachO
+    magic={b'\xcf\xfa\xed\xfe',b'\xce\xfa\xed\xfe',b'\xfe\xed\xfa\xcf',b'\xfe\xed\xfa\xce',b'\xca\xfe\xba\xbe',b'\xca\xfe\xba\xbf'}
+    for binary in app.rglob('*'):
+        if not binary.is_file() or binary.is_symlink():continue
+        with binary.open('rb') as source:header=source.read(4)
+        if header not in magic:continue
+        for image in MachO(str(binary)).headers:
+            for command,body,_ in image.commands:
+                minimum=getattr(body,'minos',0) if command.cmd==0x32 else getattr(body,'version',0) if command.cmd==0x24 else 0
+                if minimum>min_os<<16:raise RuntimeError(f'Bundled binary requires a newer macOS than {min_os}: '+str(binary.relative_to(app)))
+    print('Bundled native dependency minimum-OS check passed.')
+
+    # Reject stale frozen bytecode before publishing a package.
+    from PyInstaller.archive.readers import CArchiveReader
+    import types
+    archive_reader=CArchiveReader(str(contents/'Resources/server/listen-server'))
+    frozen=archive_reader.open_embedded_archive('PYZ.pyz').extract('listen_app.server')
+    entry=next(value for value in frozen.co_consts if isinstance(value,types.CodeType) and value.co_name=='main')
+    if 'owner_pid' not in str(entry.co_consts):raise RuntimeError('Frozen service does not match the current launcher handshake.')
+    # Exercise the actual frozen service/launcher protocol before making archives.
+    check_root=stage_root/'service-check';check_root.mkdir()
+    env=dict(os.environ,LISTEN_DATA_DIR=str(check_root),LISTEN_OWNER_PID=str(os.getpid()))
+    log_path=stage_root/'service-check.log'
+    with log_path.open('wb') as log:
+        process=subprocess.Popen([str(contents/'Resources/server/listen-server')],env=env,stdout=log,stderr=log,start_new_session=True)
+        try:
+            connection_path=check_root/'connection.json'
+            for _ in range(100):
+                if connection_path.exists():break
+                if process.poll() is not None:raise RuntimeError('Bundled service exited: '+log_path.read_text(errors='replace')[-2000:])
+                time.sleep(.1)
+            if not connection_path.exists():raise RuntimeError('Bundled service startup timed out.')
+            connection=json.loads(connection_path.read_text())
+            assert isinstance(connection['port'],int),'Service port must be numeric.'
+            assert connection['owner_pid']==os.getpid(),'Service launcher identity mismatch.'
+            url='http://127.0.0.1:'+str(connection['port'])+'/api/health'
+            request=urllib.request.Request(url,headers={'X-Listen-Token':connection['token']})
+            with urllib.request.urlopen(request,timeout=5) as response:assert json.load(response)['version']==VERSION
+            base='http://127.0.0.1:'+str(connection['port'])
+            def fresh_get(path):
+                with urllib.request.urlopen(urllib.request.Request(base+path,headers={'X-Listen-Token':connection['token']}),timeout=8) as response:return response.read()
+            prefs=json.loads(fresh_get('/api/settings'))
+            assert prefs['client']['type']=='magnet','Fresh installs must not require a preconfigured Web UI.'
+            assert prefs['languages']==[] and prefs['excluded_categories']==[] and prefs['completed_folder']=='','Personal preferences must not enter fresh packages.'
+            for page in ('/','/discover','/settings','/status','/library'):
+                html=fresh_get(page)
+                assert b'Traceback' not in html and b'Invalid origin' not in html,page
+            assert connection_path.stat().st_mode & 0o077 == 0,'Local connection data must be private.'
+
+            try:urllib.request.urlopen(url,timeout=5)
+            except urllib.error.HTTPError as exc:assert exc.code==401
+            else:raise RuntimeError('Bundled service accepted an unauthenticated request.')
+        finally:
+            try:os.killpg(process.pid,signal.SIGTERM)
+            except ProcessLookupError:pass
+            process.wait(timeout=5)
+    print('Bundled fresh-install pages, neutral defaults, startup, launcher identity, and authentication checks passed.')
+    flavor='-embedded' if args.embedded_engine else ''
+    archive=dist/f'listen-{VERSION}-macOS-{arch}{flavor}.zip';run(['ditto','-c','-k','--sequesterRsrc','--keepParent',app,archive])
+    artifacts=[archive]
+    if args.dmg:
+        stage=stage_root/'dmg';stage.mkdir(parents=True,exist_ok=True)
+        target=stage/'listen.app'
+        if target.exists():shutil.rmtree(target)
+        shutil.copytree(app,target,symlinks=True)
+        link=stage/'Applications'
+        if not link.exists():link.symlink_to('/Applications')
+        dmg=dist/f'listen-{VERSION}-macOS-{arch}{flavor}.dmg'
+        if dmg.exists():dmg.unlink()
+        run(['hdiutil','create','-volname','listen.','-srcfolder',stage,'-ov','-format','UDZO',dmg]);artifacts.append(dmg)
+    (dist/f'SHA256SUMS-{arch}{flavor}.txt').write_text(''.join(hashlib.sha256(a.read_bytes()).hexdigest()+'  '+a.name+'\n' for a in artifacts))
+    (ROOT/'build').mkdir(exist_ok=True);(ROOT/'build/app-path.txt').write_text(str(app))
+    print('App bundle:',app)
+    print('Built:',*[str(a) for a in artifacts],sep='\n')
+if __name__=='__main__':main()
