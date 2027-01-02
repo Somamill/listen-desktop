@@ -340,3 +340,42 @@ html[data-mode] .goodreads-sync-bar {
 
 #library-rows .download-detail { min-inline-size: 0; overflow-wrap: anywhere; }
 #library-scan-status:empty { display: none; }
+
+/* An in-app glance at local shelf markers; no new background fetches. */
+.discovery-glance {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: var(--space-4);
+  margin-block-end: var(--space-4);
+}
+.glance-summary { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; min-inline-size: 0; }
+.glance-summary h2 { margin: 0; font: 630 16px/1.35 var(--control-face); color: var(--text-strong); }
+.glance-summary span { font: 650 22px/1 var(--control-face); color: var(--text-strong); font-variant-numeric: tabular-nums; }
+.glance-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-inline-size: 0; }
+html[data-mode] .glance-actions .secondary {
+  position: static;
+  inset: auto;
+  flex-shrink: 1;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  padding: 8px 12px;
+  white-space: normal;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.reading-shelf-group .discovery-book[hidden] { display: none !important; }
+html[data-mode] .reading-shelf-tabs button:disabled,
+html[data-mode] .glance-actions button:disabled {
+  background: var(--panel);
+  color: var(--text-quiet);
+  border-color: var(--hairline);
+  cursor: default;
+}

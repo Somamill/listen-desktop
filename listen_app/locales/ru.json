@@ -444,5 +444,7 @@
   "Discovery filters": "Фильтры поиска",
   "No matching audiobooks": "Подходящих аудиокниг нет",
   "Window locked": "Окно заблокировано",
-  "Search": "Поиск"
+  "Search": "Поиск",
+  "Marked as listening": "Отмечены как прослушиваемые",
+  "Show listening list": "Показать список прослушивания"
 }

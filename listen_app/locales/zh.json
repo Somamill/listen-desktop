@@ -444,5 +444,7 @@
   "Discovery filters": "搜索筛选",
   "No matching audiobooks": "没有匹配的有声书",
   "Window locked": "窗口已锁定",
-  "Search": "搜索"
+  "Search": "搜索",
+  "Marked as listening": "标记为收听中",
+  "Show listening list": "显示收听列表"
 }

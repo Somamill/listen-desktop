@@ -444,5 +444,7 @@
   "Discovery filters": "検索フィルタ",
   "No matching audiobooks": "該当するオーディオブックはありません",
   "Window locked": "ウインドウはロック中です",
-  "Search": "検索"
+  "Search": "検索",
+  "Marked as listening": "聴取中に設定した本",
+  "Show listening list": "聴取中の本を表示"
 }

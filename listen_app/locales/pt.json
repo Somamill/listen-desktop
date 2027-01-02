@@ -444,5 +444,7 @@
   "Discovery filters": "Filtros de busca",
   "No matching audiobooks": "Nenhum audiolivro correspondente",
   "Window locked": "Janela bloqueada",
-  "Search": "Buscar"
+  "Search": "Buscar",
+  "Marked as listening": "Marcados como em escuta",
+  "Show listening list": "Mostrar lista de escuta"
 }

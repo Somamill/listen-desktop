@@ -444,5 +444,7 @@
   "Discovery filters": "عوامل تصفية البحث",
   "No matching audiobooks": "لا توجد كتب صوتية مطابقة",
   "Window locked": "النافذة مقفلة",
-  "Search": "بحث"
+  "Search": "بحث",
+  "Marked as listening": "مميزة كقيد الاستماع",
+  "Show listening list": "عرض قائمة الاستماع"
 }
