@@ -26,6 +26,12 @@ The service owns one transfer worker. It waits indefinitely with no jobs, rechec
 
 On arm64, create a clean Python 3.13 environment and sync `requirements-macos-arm64.lock` before running `scripts/build_macos.py --dmg`. This lock is for packaging. Install pytest separately in a test environment. The bundle includes ten catalogs and corresponding native resources (ar, de, en, es, fr, id, ja, pt, ru, zh). Runtime provider content and developer diagnostics are outside that translation coverage.
 
+## Local listening markers
+
+The authenticated `POST /reading/track` endpoint serializes its entire read–modify–atomic-replace transaction within the local Flask/Waitress service process. Simultaneous changes to separate books therefore preserve both acknowledged markers. Reads continue to see complete snapshots; no provider request or schema change is involved. The existing single-service architecture is assumed; separate processes sharing one data directory are not covered by this in-process lock.
+
+Reproduce the deterministic overlap test with `.venv/bin/python -m pytest tests/test_listening_progress.py -q`. It uses independent authenticated Flask test clients on two threads and synthetic data, holding the first snapshot while the second request attempts to commit. The old route acknowledged both requests but lost the second book. The candidate preserves both and a pre-existing marker. Native WebKit and separate-process behavior remain unverified.
+
 ## Local library scan
 
 The downloads list resolves each client content path once per refresh, then checks local audio items against that snapshot. A move takes a fresh client snapshot to check current progress before touching files.
