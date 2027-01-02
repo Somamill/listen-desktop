@@ -226,6 +226,7 @@
   "Could not add this edition. Please try again.": "Não foi possível adicionar esta edição. Tente novamente.",
   "Could not inspect proxy flags.": "Não foi possível verificar o proxy.",
   "Could not prepare the torrent client.": "Não foi possível preparar o cliente torrent.",
+  "The downloads folder could not be read. Check its access in Settings.": "Não foi possível ler a pasta de downloads. Verifique o acesso nos ajustes.",
   "Could not read the local library. Please refresh.": "Não foi possível ler a biblioteca local. Atualize.",
   "Could not save progress. Please try again.": "Não foi possível salvar o progresso. Tente novamente.",
   "Downloads appear when your client adds them.": "Os downloads aparecem quando o cliente os adiciona.",

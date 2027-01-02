@@ -125,9 +125,24 @@ def create_app():
     def status():
         return render_template('status.html',torrents=[],error=None)
 
-    library_scan={'items':[],'error':None,'scanning':False,'updated':0}
+    library_scan={'items':[],'error':None,'scanning':False,'updated':0,'revision':0,'destination':''}
     scan_lock=threading.Lock()
     scan_revision = 0
+
+    def invalidate_library_locked():
+        nonlocal scan_revision
+        scan_revision += 1
+        library_scan.update(items=[], error=None, updated=0, revision=scan_revision)
+
+    def save_library_settings(payload):
+        # Hold the scan lock across the local configuration commit so a scan
+        # cannot publish old-folder rows between save and invalidation.
+        with scan_lock:
+            previous = settings.load()
+            result = settings.save(payload)
+            if any(previous[key] != result[key] for key in ('client','downloads_folder','completed_folder')) or payload.get('password') is not None:
+                invalidate_library_locked()
+            return result
 
     def scan_library():
         from . import library
@@ -137,10 +152,11 @@ def create_app():
             try:
                 rows, error = library.items()
             except Exception:
-                rows, error = [], 'The downloads folder could not be read. Check its access in Settings.'
+                rows, error = [], library.DOWNLOADS_UNAVAILABLE
             with scan_lock:
                 if revision == scan_revision:
-                    library_scan.update(items=rows, error=error, scanning=False, updated=time.time())
+                    library_scan.update(items=rows, error=error, scanning=False, updated=time.time(),
+                                        revision=revision, destination=settings.load()['completed_folder'])
                     return
 
     @app.get('/library')
@@ -158,16 +174,24 @@ def create_app():
 
     @app.post('/library/transfer')
     def transfer_library():
-        nonlocal scan_revision
         from . import library
         data=request.get_json(silent=True) or {}
         if not library.TRANSFER_LOCK.acquire(blocking=False):return jsonify(error='Another library transfer is running. Please wait.'),409
         try:
             if data.get('torrent_id') is not None:result=clients.move_completed(data['torrent_id'])
+            elif 'revision' in data:
+                # A browser-local row represents a specific scan/configuration.
+                # Preserve direct callers without a revision and the separate
+                # Downloads torrent-ID lane; both still revalidate the file.
+                with scan_lock:
+                    if (type(data['revision']) is not int or data['revision'] != scan_revision
+                        or library_scan['scanning'] or not library_scan['updated'] or library_scan['error']):
+                        return jsonify(error='Could not read the local library. Please refresh.'),409
+                    config=settings.load()
+                result=library.transfer(data.get('relative'),config)
             else:result=library.transfer(data.get('relative'))
             with scan_lock:
-                scan_revision += 1
-                library_scan['updated'] = 0
+                invalidate_library_locked()
             return jsonify(result)
         except clients.ClientError as exc:return jsonify(error=str(exc)),400
         finally:library.TRANSFER_LOCK.release()
@@ -205,7 +229,7 @@ def create_app():
     def api_settings():
         if request.method=='GET':return jsonify(settings.load())
         try:
-            result=settings.save(request.get_json(silent=True))
+            result=save_library_settings(request.get_json(silent=True))
             transfers.WAKE.set()
             return jsonify(ok=True,settings=result)
         except ValueError as exc:return jsonify(error=str(exc)),400
@@ -222,7 +246,7 @@ def create_app():
     def choose_folder():
         data=request.get_json(silent=True) or {};key=data.get('kind');path=data.get('path')
         if key not in ('downloads_folder','completed_folder') or not isinstance(path,str):return jsonify(error='Invalid folder.'),400
-        try:settings.save({key:path});return jsonify(ok=True,path=path)
+        try:save_library_settings({key:path});return jsonify(ok=True,path=path)
         except ValueError as exc:return jsonify(error=str(exc)),400
 
     @app.get('/api/privacy')

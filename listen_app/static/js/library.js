@@ -3,6 +3,7 @@
   const rows = document.getElementById('library-rows');
   const status = document.getElementById('library-scan-status');
   const refresh = document.getElementById('refresh-library');
+  const destination = document.getElementById('library-destination-path');
   const template = document.getElementById('library-row');
   const empty = document.getElementById('empty-library');
   const articles = new Map();
@@ -10,6 +11,11 @@
   let pollDelay = 150;
   let fetching = false;
   let refreshRequested = false;
+  let snapshotRevision = null;
+  function invalidateActions() {
+    snapshotRevision = null;
+    for (const article of articles.values()) article.querySelector('button').disabled = true;
+  }
 
   function showItems(items, error) {
     const present = new Set(items.map(item => item.relative));
@@ -33,7 +39,7 @@
       const description = L(item.status);
       if (caption.textContent !== description) caption.textContent = description;
       button.dataset.relative = item.relative;
-      if (!button.dataset.moving) button.disabled = !item.ready || list.dataset.hasDestination !== 'yes';
+      if (!button.dataset.moving) button.disabled = snapshotRevision === null || !item.ready || list.dataset.hasDestination !== 'yes';
       if (article !== next) rows.insertBefore(article, next);
       next = article.nextElementSibling;
     }
@@ -46,6 +52,7 @@
     refreshRequested ||= force;
     if (fetching) return;
     fetching = true;
+    invalidateActions();
     list.setAttribute('aria-busy', 'true');
     if (force) status.textContent = L('Checking local books…');
     const url = refreshRequested ? '/api/library?refresh=1' : '/api/library';
@@ -61,6 +68,9 @@
       } else {
         pollDelay = 150;
         status.textContent = data.error || '';
+        snapshotRevision = !data.error && Number.isInteger(data.revision) ? data.revision : null;
+        list.dataset.hasDestination = data.destination ? 'yes' : 'no';
+        destination.textContent = data.destination || L('Choose a library folder in Settings first.');
         showItems(data.items, data.error);
         list.setAttribute('aria-busy', 'false');
       }
@@ -76,6 +86,9 @@
   }
 
   async function sendLocalItem(button) {
+    if (snapshotRevision === null) return;
+    const revision = snapshotRevision;
+    invalidateActions();
     button.dataset.moving = 'yes';
     button.disabled = true;
     button.textContent = L('Moving…');
@@ -83,7 +96,7 @@
       const response = await fetch('/library/transfer', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({relative: button.dataset.relative})
+        body: JSON.stringify({relative: button.dataset.relative, revision})
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error);
@@ -97,8 +110,8 @@
     } catch (error) {
       notify(error.message);
       delete button.dataset.moving;
-      button.disabled = false;
       button.textContent = L('Send to library →');
+      refreshLibrary(true);
     }
   }
 

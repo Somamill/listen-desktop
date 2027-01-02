@@ -226,6 +226,7 @@
   "Could not add this edition. Please try again.": "Tidak dapat menambahkan edisi ini. Coba lagi.",
   "Could not inspect proxy flags.": "Tidak dapat memeriksa pengaturan proksi.",
   "Could not prepare the torrent client.": "Tidak dapat menyiapkan klien torrent.",
+  "The downloads folder could not be read. Check its access in Settings.": "Folder unduhan tidak dapat dibaca. Periksa aksesnya di Pengaturan.",
   "Could not read the local library. Please refresh.": "Tidak dapat membaca perpustakaan lokal. Segarkan.",
   "Could not save progress. Please try again.": "Tidak dapat menyimpan kemajuan. Coba lagi.",
   "Downloads appear when your client adds them.": "Unduhan muncul saat ditambahkan oleh klien.",

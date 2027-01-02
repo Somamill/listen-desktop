@@ -226,6 +226,7 @@
   "Could not add this edition. Please try again.": "この版を追加できませんでした。再試行してください。",
   "Could not inspect proxy flags.": "プロキシ設定を確認できませんでした。",
   "Could not prepare the torrent client.": "Torrentクライアントを準備できませんでした。",
+  "The downloads folder could not be read. Check its access in Settings.": "ダウンロードフォルダを読み込めませんでした。設定でアクセス権を確認してください。",
   "Could not read the local library. Please refresh.": "ローカルライブラリを読めませんでした。更新してください。",
   "Could not save progress. Please try again.": "進捗を保存できませんでした。再試行してください。",
   "Downloads appear when your client adds them.": "クライアントに追加されたダウンロードを表示します。",

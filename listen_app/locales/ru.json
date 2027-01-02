@@ -226,6 +226,7 @@
   "Could not add this edition. Please try again.": "Не удалось добавить издание. Повторите попытку.",
   "Could not inspect proxy flags.": "Не удалось проверить настройки прокси.",
   "Could not prepare the torrent client.": "Не удалось подготовить торрент-клиент.",
+  "The downloads folder could not be read. Check its access in Settings.": "Не удалось прочитать папку загрузок. Проверьте доступ в настройках.",
   "Could not read the local library. Please refresh.": "Не удалось прочитать локальную библиотеку. Обновите.",
   "Could not save progress. Please try again.": "Не удалось сохранить прогресс. Повторите попытку.",
   "Downloads appear when your client adds them.": "Загрузки появятся после добавления в клиент.",

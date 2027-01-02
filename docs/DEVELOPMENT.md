@@ -30,6 +30,15 @@ On arm64, create a clean Python 3.13 environment and sync `requirements-macos-ar
 
 The downloads list resolves each client content path once per refresh, then checks local audio items against that snapshot. A move takes a fresh client snapshot to check current progress before touching files.
 
-The library refreshes in place. It announces scan progress and shows the empty-folder state only after a successful scan returns no items. A failed scan shows its diagnostic. Refresh remains available throughout the scan, and assistive technology can read the list’s busy state until results or an error arrive.
+The library refreshes in place. It announces scan progress and shows the empty-folder state only after a successful scan returns no items. A failed scan shows its diagnostic. A missing or disconnected downloads folder is a read error, not a successful empty scan; it does not query the client or enable a stale move. Selecting an accessible empty folder recovers the normal empty state. Refresh remains available throughout the scan, and assistive technology can read the list’s busy state until results or an error arrive.
 
 The Hallmark rendered audit covered Local library, Downloads, and Settings with isolated data in Chromium. It identified a two-line navigation label at 768 px. After widening the compact sidebar, the rendered route checks passed. Separate browser checks exercised loading, success, failure and explicit refresh at 390, 768 and 1280 px. These checks cover the web content in the desktop shell.
+
+## Downloads page refresh
+
+Downloads performs a single status read at a time and schedules the next
+visible refresh only after settlement. Returning from a hidden page forces
+a fresh status read before actions are enabled. Error backoff is capped at
+120 seconds; explicit Refresh remains available. Pending user actions
+invalidate older reads, and focused surviving actions regain keyboard
+focus after a successful update. See [verification](verification/download-refresh.md).

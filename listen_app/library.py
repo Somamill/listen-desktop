@@ -4,6 +4,7 @@ from pathlib import Path
 from . import settings,clients
 AUDIO={'.mp3','.m4b','.m4a','.aac','.flac','.ogg','.opus','.wav','.aiff','.alac','.wma'}
 TRANSFER_LOCK=threading.Lock()
+DOWNLOADS_UNAVAILABLE = 'The downloads folder could not be read. Check its access in Settings.'
 MULTIPLE_DOWNLOADS = 'This folder contains multiple managed torrents. Send them individually from Downloads.'
 
 def has_audio(path):
@@ -32,7 +33,7 @@ def items(config=None):
     cfg=config or settings.load()
     if not clients.is_local(cfg):return [],'Local file scanning is available for a directly connected torrent client on this Mac. Magnet handoff and remote clients manage their files themselves.'
     root=Path(cfg['downloads_folder']).expanduser()
-    if not root.is_dir():return [],None
+    if not root.is_dir():return [],DOWNLOADS_UNAVAILABLE
     try:rows=clients.torrents(cfg);error=None
     except clients.ClientError as exc:rows=[];error=str(exc)
     # Each listed item is a direct, non-symlink child. Index descendants by
