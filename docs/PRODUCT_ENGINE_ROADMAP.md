@@ -27,3 +27,7 @@ Local-first, independently maintained visual design, 10 interface catalogs curre
 [Libby format and availability filters](https://help.libbyapp.com/en-us/6064.htm) support an explicit list of format/status choices. New local filters should retain Unknown duration/availability, explain unverified provider status and never auto-transfer on selecting a filter; keyboard focus remains. Use stable edition identifier/content fingerprint, explicit local vs provider metadata provenance, atomic writes, and reversible conflict choices. [Audiobookshelf backups](https://audiobookshelf.org/docs/documentation/server-management/backups/) separates media from state; metadata-only default, optional explicitly included permitted files after size check, checksums and dry-run restoration. Actual media import/export permission and legal provenance remain independent.
 
 See [LLM_PRODUCT_HANDOFF.md](LLM_PRODUCT_HANDOFF.md) for the implementation and evidence workflow.
+
+## Competitor field research (January 2, 2027)
+
+See [COMPETITOR_FIELD_NOTES.md](COMPETITOR_FIELD_NOTES.md) for observed competitor screenshots, publicly indexed YouTube walkthrough metadata, anecdotal Reddit friction, step-by-step workflow design and concrete additional acceptance tests. Resolve any overlapping candidates before coding; no new feature or runtime claim follows from these notes.
