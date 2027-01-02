@@ -152,7 +152,7 @@ def create_app():
             try:
                 rows, error = library.items()
             except Exception:
-                rows, error = [], 'The downloads folder could not be read. Check its access in Settings.'
+                rows, error = [], library.DOWNLOADS_UNAVAILABLE
             with scan_lock:
                 if revision == scan_revision:
                     library_scan.update(items=rows, error=error, scanning=False, updated=time.time(),

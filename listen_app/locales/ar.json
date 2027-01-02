@@ -226,6 +226,7 @@
   "Could not add this edition. Please try again.": "تعذرت إضافة هذه النسخة. حاول مجددًا.",
   "Could not inspect proxy flags.": "تعذر فحص إعدادات الوكيل.",
   "Could not prepare the torrent client.": "تعذر تجهيز عميل التورنت.",
+  "The downloads folder could not be read. Check its access in Settings.": "تعذرت قراءة مجلد التنزيلات. تحقّق من صلاحية الوصول في الإعدادات.",
   "Could not read the local library. Please refresh.": "تعذرت قراءة المكتبة المحلية. حدّث الصفحة.",
   "Could not save progress. Please try again.": "تعذر حفظ التقدم. حاول مجددًا.",
   "Downloads appear when your client adds them.": "تظهر التنزيلات بعد إضافتها في العميل.",

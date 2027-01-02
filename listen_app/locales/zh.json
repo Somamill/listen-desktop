@@ -226,6 +226,7 @@
   "Could not add this edition. Please try again.": "无法添加此版本，请重试。",
   "Could not inspect proxy flags.": "无法检查代理设置。",
   "Could not prepare the torrent client.": "无法准备种子客户端。",
+  "The downloads folder could not be read. Check its access in Settings.": "无法读取下载文件夹。请在设置中检查访问权限。",
   "Could not read the local library. Please refresh.": "无法读取本地书库，请刷新。",
   "Could not save progress. Please try again.": "无法保存进度，请重试。",
   "Downloads appear when your client adds them.": "客户端添加下载后会显示在这里。",

@@ -47,5 +47,15 @@ function resolve(data,ok=true){pending.at(-1).resolve({ok,json:async()=>data});}
   assert.equal(button.disabled,true);assert.equal(destination.textContent,'Choose a library folder in Settings first.');
   refresh.click();resolve(read(7,'/new/library'));await flush();
   assert.equal(button.disabled,false);
-  console.log('PASS: fresh destination, disabled stale/error/mutation controls, exact revision, rejected-move recovery, no destination and recovered ready rows');
+  refresh.click();
+  const folderError='The downloads folder could not be read. Check its access in Settings.';
+  resolve({scanning:false,error:folderError,items:[],revision:8,destination:'/new/library'});await flush();
+  assert.equal(empty.hidden,true,'missing folder is not an empty library');
+  assert.equal(list.hidden,true);
+  assert.equal(status.textContent,folderError);
+  assert.equal(children.length,0);
+  refresh.click();resolve({scanning:false,error:null,items:[],revision:9,destination:'/new/library'});await flush();
+  assert.equal(empty.hidden,false,'accessible empty folder is an empty library');
+  assert.equal(list.hidden,false);
+  console.log('PASS: missing and recovered folder states; fresh destination, disabled stale/error/mutation controls, exact revision, rejected-move recovery, no destination and recovered ready rows');
 })().catch(e=>{console.error(e);process.exitCode=1;});

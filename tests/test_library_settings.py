@@ -91,3 +91,28 @@ def test_local_library_frontend_snapshot():
     import subprocess
     from pathlib import Path
     subprocess.run(['node',str(Path(__file__).with_name('library_snapshot_harness.cjs'))],check=True)
+
+def test_missing_download_folder_is_error_not_empty_library(monkeypatch,tmp_path):
+    get,post,latest=fixture(monkeypatch,tmp_path)
+    # A disconnected volume or removed folder must not look like an empty library.
+    with patch.object(library.clients,'is_local',return_value=True), patch.object(library.clients,'torrents',return_value=[]) as client:
+        unavailable=latest()
+        assert unavailable['items']==[]
+        assert unavailable['error']=='The downloads folder could not be read. Check its access in Settings.'
+        client.assert_not_called()
+        assert post('/api/settings',{'ui_language':'de'}).status_code==200
+        assert get()['error']=='Der Downloadordner konnte nicht gelesen werden. Prüfe den Zugriff in den Einstellungen.'
+        assert post('/api/settings',{'ui_language':'ja'}).status_code==200
+        assert get()['error']=='ダウンロードフォルダを読み込めませんでした。設定でアクセス権を確認してください。'
+        assert post('/api/settings',{'ui_language':'en'}).status_code==200
+        client.assert_not_called()
+        with patch.object(library,'transfer') as move:
+            assert post('/library/transfer',{'relative':'Local.wav','revision':unavailable['revision']}).status_code==409
+            move.assert_not_called()
+        # An actual empty folder is not an error.
+        available=tmp_path/'available'
+        available.mkdir()
+        assert post('/api/folder',{'kind':'downloads_folder','path':str(available)}).status_code==200
+        current=latest()
+        assert current['items']==[] and current['error'] is None
+        client.assert_called_once()
