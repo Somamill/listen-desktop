@@ -22,3 +22,8 @@ Read AGENTS and docs/DEVELOPMENT.md; `python3 .agent-tools/check-instructions.py
 ## Required output
 
 Return a table: slice, source/PR SHA, before/after observed result, test commands and results, unsupported devices/platforms, release blockers. Include sample output and local QA artifact location only when safe, with no private media, credentials or account information. Use the linked current issues/PRs rather than creating duplicate work. Continue next independent slice only after documenting the prior result and preserving owner edits.
+
+## Code candidate: audiobook availability integrity (2027-01-02)
+
+- [listen-desktop #24](https://github.com/Somamill/listen-desktop/pull/24), head `c3df7bcc4de8c42631bad6a301ecee701e1739fe`, main `e29230834`. `has_audio` rejects root or nested linked audio candidates and requires an actual regular file. Folder containing only symlink/broken audio names no longer appears as a valid local audiobook. Synthetic direct, nested and broken links reproduced baseline AssertionError; same exact source with patch passed, leaving referenced original data intact.
+- New `tests/test_library_links.py` regression. Scope is eligibility, not a comprehensive whole-tree symlink safety guarantee. Next merge-order gate: reconcile current #22 destination snapshot, run full pytest transfer and local settings error suite plus native WebKit, evaluate race-safe cross-filesystem transfers. No native package or release claim.

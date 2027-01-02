@@ -63,3 +63,8 @@ This is the next work queue, not completed work. IDs are stable; the coding agen
 ## Android and mobile boundary extension
 
 Read [ANDROID_PRODUCT_ROADMAP.md](ANDROID_PRODUCT_ROADMAP.md) for exact existing desktop/service status and prioritized, gated Android-facing tasks. No standalone Android build or store claim for this repo; preserve the separate app/service identity and original implementation task IDs. No source or release changes.
+
+## Code candidate: audiobook availability integrity (2027-01-02)
+
+- [listen-desktop #24](https://github.com/Somamill/listen-desktop/pull/24), head `c3df7bcc4de8c42631bad6a301ecee701e1739fe`, main `e29230834`. `has_audio` rejects root or nested linked audio candidates and requires an actual regular file. Folder containing only symlink/broken audio names no longer appears as a valid local audiobook. Synthetic direct, nested and broken links reproduced baseline AssertionError; same exact source with patch passed, leaving referenced original data intact.
+- New `tests/test_library_links.py` regression. Scope is eligibility, not a comprehensive whole-tree symlink safety guarantee. Next merge-order gate: reconcile current #22 destination snapshot, run full pytest transfer and local settings error suite plus native WebKit, evaluate race-safe cross-filesystem transfers. No native package or release claim.
