@@ -59,3 +59,7 @@ This is the next work queue, not completed work. IDs are stable; the coding agen
 ### LISTEN-06 — P2, desktop build and accessibility
 - Dep 02/04. Native AppKit/WebKit + private authenticated loopback remains; read current `scripts/build_macos.py`, README/AGENTS. Verify local package in isolated scratch without new signing or upload, ensure frontend checks and keyboard/VoiceOver/scaling, native app opens local authenticated service after crash and no stale actions. Existing launch/notarization record not a claim of current build.
 - `.venv/bin/python -m pytest tests -q`, `.venv/bin/python scripts/check_frontend.py`; use local build only if documented no-sign option and owner authorization, otherwise report native package gate. No system service, VPN, provider login or deployment changes.
+
+## Android and mobile boundary extension
+
+Read [ANDROID_PRODUCT_ROADMAP.md](ANDROID_PRODUCT_ROADMAP.md) for exact existing desktop/service status and prioritized, gated Android-facing tasks. No standalone Android build or store claim for this repo; preserve the separate app/service identity and original implementation task IDs. No source or release changes.
