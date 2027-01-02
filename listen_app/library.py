@@ -7,8 +7,9 @@ TRANSFER_LOCK=threading.Lock()
 MULTIPLE_DOWNLOADS = 'This folder contains multiple managed torrents. Send them individually from Downloads.'
 
 def has_audio(path):
+    if path.is_symlink():return False
     if path.is_file():return path.suffix.casefold() in AUDIO
-    if not path.is_dir() or path.is_symlink():return False
+    if not path.is_dir():return False
     import os
     count=0
     for root,dirs,files in os.walk(path,followlinks=False):
@@ -16,7 +17,8 @@ def has_audio(path):
         dirs[:]=[d for d in dirs if not d.startswith('.') and not (Path(root)/d).is_symlink()] if len(relative.parts)<3 else []
         for f in files:
             count+=1
-            if Path(f).suffix.casefold() in AUDIO:return True
+            candidate=Path(root)/f
+            if candidate.suffix.casefold() in AUDIO and not candidate.is_symlink() and candidate.is_file():return True
             if count>=1500:return False
     return False
 
